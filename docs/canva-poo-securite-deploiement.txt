@@ -1,0 +1,188 @@
+═══════════════════════════════════════════════════════════════
+  EDUPLATFORM — 3 SLIDES À COLLER DANS CANVA
+  (POO · Sécurité · Mise en ligne)
+═══════════════════════════════════════════════════════════════
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SLIDE 18 — PROGRAMMATION ORIENTÉE OBJET (POO)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TITRE : Programmation Orientée Objet (POO)
+SOUS-TITRE : EduPlatform applique les 4 piliers de la POO
+
+───────────────────────────────────────────
+1. ENCAPSULATION
+   Chaque classe cache son fonctionnement interne.
+   → Les méthodes sensibles sont private ou protected
+     (ex : connexion BDD, upload de fichiers, génération de slug)
+   → La base de données n'est accessible que via Database::getInstance()
+
+2. HÉRITAGE
+   Evite la répétition de code. Les enfants héritent des outils du parent.
+
+   Controller (parent)  →  AuthController
+                        →  HomeController
+                        →  StudentController
+                        →  TeacherController
+                        →  AdminController
+
+   Model (parent)       →  User
+                        →  Course
+                        →  Payment
+                        →  Quiz
+
+   Tous les contrôleurs héritent de : view(), json(), redirect(), uploadFile()…
+   Tous les modèles héritent de : find(), create(), update(), delete(), paginate()…
+
+3. ABSTRACTION
+   Les classes abstraites imposent une structure sans pouvoir être instanciées.
+   → abstract class Controller  (jamais new Controller(), seulement ses enfants)
+   → abstract class Model       (chaque sous-classe déclare juste le nom de sa table)
+
+4. PATRON DE CONCEPTION — SINGLETON
+   Une seule connexion PDO partagée dans toute l'application.
+   Database::getInstance()  →  crée la connexion au 1er appel, la réutilise ensuite.
+   Avantage : économise les ressources, garantit la cohérence.
+
+MÉTHODES STATIQUES (Auth, Session)
+   Accessibles sans instanciation, comme des utilitaires globaux :
+   → Auth::check()                 ← l'utilisateur est-il connecté ?
+   → Auth::requireRole('admin')    ← bloque si rôle insuffisant
+   → Session::flash('success', 'Cours créé !')
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SLIDE 19 — SÉCURITÉ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TITRE : Sécurité
+SOUS-TITRE : 6 niveaux de protection mis en place
+
+───────────────────────────────────────────
+1. INJECTION SQL  →  PDO Requêtes Préparées
+   Les valeurs ne sont JAMAIS collées dans le SQL.
+   La valeur est passée séparément via un "?" → aucune injection possible.
+   ✅  $db->fetch("SELECT * FROM users WHERE email = ?", [$email]);
+   ❌  $db->query("SELECT * WHERE email = '$email'");   ← dangereux
+
+2. XSS (Cross-Site Scripting)  →  Échappement systématique
+   Toutes les données affichées dans les vues passent par htmlspecialchars().
+   Les données saisies par l'utilisateur sont nettoyées avant stockage.
+   → Les caractères < > " ' & sont neutralisés → impossible d'injecter du JavaScript.
+
+3. CSRF (Cross-Site Request Forgery)  →  Jeton de formulaire
+   Un token aléatoire de 64 caractères est généré en session.
+   Chaque formulaire POST l'envoie dans un champ caché (_csrf).
+   Le serveur le vérifie via hash_equals() (comparaison en temps constant
+   → résistant aux attaques par timing).
+
+4. MOTS DE PASSE  →  Hachage bcrypt
+   Jamais stockés en clair. Algorithme : bcrypt, coût 12.
+   → ~300 ms par vérification → résistant aux attaques brute-force.
+   → Chaque mot de passe a un sel unique automatique.
+
+5. SESSIONS SÉCURISÉES
+   Cookie HttpOnly      → inaccessible au JavaScript (anti-vol de session)
+   Cookie SameSite=Strict → n'est envoyé que depuis le même site (anti-CSRF)
+   Cookie Secure        → uniquement transmis en HTTPS
+   session_regenerate_id() → nouvel ID après connexion (anti-fixation)
+
+6. CONTRÔLE D'ACCÈS PAR RÔLE (RBAC)
+   Rôle 1 = Admin  /  Rôle 2 = Formateur  /  Rôle 3 = Étudiant
+   → Auth::requireRole('admin') en tête de chaque contrôleur protégé
+   → Un étudiant ne peut JAMAIS accéder à /admin ou /teacher
+
+EN-TÊTES HTTP DE SÉCURITÉ (envoyés sur chaque page)
+   ┌──────────────────────────────────┬───────────────────────────────────────┐
+   │ En-tête                          │ Protection                            │
+   ├──────────────────────────────────┼───────────────────────────────────────┤
+   │ X-Content-Type-Options: nosniff  │ Empêche le navigateur de deviner      │
+   │                                  │ le type des fichiers                  │
+   │ X-Frame-Options: SAMEORIGIN      │ Bloque l'affichage dans une iframe    │
+   │                                  │ externe (anti-clickjacking)           │
+   │ X-XSS-Protection: 1; mode=block  │ Active le filtre XSS du navigateur   │
+   │ Referrer-Policy: strict-origin   │ Limite les infos de provenance        │
+   └──────────────────────────────────┴───────────────────────────────────────┘
+
+UPLOAD DE FICHIERS
+   → Extensions en liste blanche (jpg, png, mp4, pdf…)
+   → Noms de fichiers rendus uniques (uniqid + timestamp)
+   → Dossier de stockage hors racine publique
+
+PAIEMENT STRIPE
+   → Le statut du paiement est toujours vérifié côté serveur
+     (jamais sur la seule parole du navigateur)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SLIDE 20 — MISE EN LIGNE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TITRE : Mise en ligne
+SOUS-TITRE : Déployer EduPlatform sur un hébergement web
+
+───────────────────────────────────────────
+PRÉREQUIS SERVEUR
+   → PHP 8.0+  (extensions : pdo_mysql, mbstring, curl, fileinfo)
+   → MySQL 5.7+  (ou MariaDB 10.4+)
+   → Apache  avec mod_rewrite activé (URLs propres)
+
+HÉBERGEURS COMPATIBLES
+   ┌──────────────────┬──────────────┬─────────────────┐
+   │ Hébergeur        │ Type         │ Prix indicatif  │
+   ├──────────────────┼──────────────┼─────────────────┤
+   │ OVH              │ Mutualisé    │ ~3 €/mois       │
+   │ Infomaniak       │ Mutualisé    │ ~5 €/mois       │
+   │ Hostinger        │ Mutualisé    │ ~2 €/mois       │
+   │ DigitalOcean /   │ VPS          │ ~5–10 €/mois    │
+   │ Contabo          │              │                 │
+   └──────────────────┴──────────────┴─────────────────┘
+
+ÉTAPES DE DÉPLOIEMENT
+
+   ① Transférer les fichiers
+      Via FTP (FileZilla) : uploader le dossier du projet sur le serveur.
+      Via Git : git clone https://... sur le serveur.
+
+   ② Créer la base de données
+      Dans phpMyAdmin (hébergeur) : créer une BDD "elearning".
+      Importer le fichier : database/elearning.sql
+
+   ③ Configurer l'application
+      Ouvrir config/database.php et renseigner :
+        → host     : localhost
+        → dbname   : nom de la BDD sur l'hébergeur
+        → username : identifiant MySQL fourni par l'hébergeur
+        → password : mot de passe MySQL fort
+
+      Ouvrir config/stripe.php et remplacer les clés de TEST
+      par les clés de PRODUCTION :
+        → secret_key      : sk_live_...
+        → publishable_key : pk_live_...
+
+   ④ Configurer Apache (VirtualHost)
+      → DocumentRoot pointe sur le dossier /public
+        (le code PHP reste inaccessible depuis le web)
+      → AllowOverride All  (active le .htaccess et mod_rewrite)
+
+   ⑤ SSL / HTTPS — certificat gratuit avec Let's Encrypt
+      Renouvellement automatique tous les 90 jours.
+      → commande : certbot --apache -d mondomaine.com
+
+   ⑥ Droits sur le dossier uploads
+      → chmod 755 sur public/assets/uploads/
+      → propriétaire : www-data (utilisateur Apache)
+
+CHECKLIST AVANT MISE EN PRODUCTION
+   [ ] Affichage des erreurs PHP désactivé  (display_errors = Off)
+   [ ] HTTPS activé avec certificat SSL valide
+   [ ] Clés Stripe de production renseignées  (sk_live_ / pk_live_)
+   [ ] Mot de passe MySQL fort  (pas "root" ni vide)
+   [ ] Sauvegardes automatiques de la BDD configurées
+   [ ] Dossier uploads non listable depuis le navigateur
+
+
+═══════════════════════════════════════════════════════════════
+  FIN DES 3 SLIDES
+═══════════════════════════════════════════════════════════════

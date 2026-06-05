@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="wireframe.css">
+<style>body{width:1010px;}</style>
+</head><body>
+<div class="doc-title">Zoning &mdash; Partie 2 : UTILISATEUR (&Eacute;tudiant)</div>
+<div class="doc-sub">Espace connect&eacute; &eacute;tudiant. Gabarit &agrave; <b>sidebar de tableau de bord</b> (sauf le Quiz, pleine largeur).</div>
+<div class="legend"><b>Sidebar gris&eacute;e</b> = menu vertical du dashboard &middot; sur mobile elle se replie en menu burger.</div>
+
+<!-- DASHBOARD ETUDIANT -->
+<div class="page-block">
+  <div class="caption">1. Tableau de bord &eacute;tudiant <span>&mdash; stats + cours en cours</span></div>
+  <div class="route">GET /student</div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="browserbar"><i></i><i></i><i></i></div>
+        <div style="display:flex">
+          <div class="sidebar"><div class="profile"><div class="avatar"></div><div class="line w70" style="align-self:center"></div></div><div class="sectlabel"></div><div class="navitem active"></div><div class="navitem"></div><div class="navitem"></div><div class="navitem"></div><div class="sectlabel"></div><div class="navitem"></div></div>
+          <div style="flex:1">
+            <div class="zone"><span class="ztag">Header</span><div class="row"><div class="h1" style="width:40%"></div><div class="spacer"></div><div class="btn"></div></div></div>
+            <div class="zone"><span class="ztag">Stats (4)</span><div class="grid4"><div class="stat"><div class="n"></div><div class="t"></div></div><div class="stat"><div class="n"></div><div class="t"></div></div><div class="stat"><div class="n"></div><div class="t"></div></div><div class="stat"><div class="n"></div><div class="t"></div></div></div></div>
+            <div class="zone"><span class="ztag">Cours en cours</span><div class="row" style="align-items:center;margin-bottom:6px"><div class="thumb" style="width:40px;height:26px"></div><div class="col"><div class="line w70 dark"></div><div class="progress"></div></div></div><div class="row" style="align-items:center"><div class="thumb" style="width:40px;height:26px"></div><div class="col"><div class="line w70 dark"></div><div class="progress"></div></div></div></div>
+            <div class="zone"><span class="ztag">Notifications</span><div class="trow"></div><div class="trow"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="zone"><span class="ztag">Header + burger</span><div class="nav"><div class="burger"></div><div class="logo"></div><div class="spacer"></div><div class="avatar"></div></div></div>
+        <div class="zone"><span class="ztag">Stats (2&times;2)</span><div class="grid2"><div class="stat"><div class="n"></div></div><div class="stat"><div class="n"></div></div><div class="stat"><div class="n"></div></div><div class="stat"><div class="n"></div></div></div></div>
+        <div class="zone"><span class="ztag">Cours en cours</span><div class="row" style="align-items:center"><div class="thumb" style="width:34px;height:24px"></div><div class="col"><div class="line w80 dark"></div><div class="progress"></div></div></div></div>
+        <div class="zone"><span class="ztag">Notifications</span><div class="trow"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MES COURS -->
+<div class="page-block">
+  <div class="caption">2. Mes formations <span>&mdash; grille avec progression</span></div>
+  <div class="route">GET /student/courses</div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="browserbar"><i></i><i></i><i></i></div>
+        <div style="display:flex">
+          <div class="sidebar"><div class="profile"><div class="avatar"></div></div><div class="navitem"></div><div class="navitem active"></div><div class="navitem"></div><div class="navitem"></div></div>
+          <div style="flex:1">
+            <div class="zone"><span class="ztag">Header</span><div class="row"><div class="h1" style="width:40%"></div><div class="spacer"></div><div class="btn"></div></div></div>
+            <div class="zone"><span class="ztag">Grille de cours + barre de progression</span><div class="grid3"><div class="card"><div class="thumb"></div><div class="cardbody"><div class="line w80 dark"></div><div class="progress"></div><div class="btn sm" style="width:100%"></div></div></div><div class="card"><div class="thumb"></div><div class="cardbody"><div class="line w80 dark"></div><div class="progress"></div><div class="btn sm" style="width:100%"></div></div></div><div class="card"><div class="thumb"></div><div class="cardbody"><div class="line w80 dark"></div><div class="progress"></div><div class="btn sm" style="width:100%"></div></div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="zone"><span class="ztag">Header + burger</span><div class="nav"><div class="burger"></div><div class="logo"></div><div class="spacer"></div><div class="avatar"></div></div></div>
+        <div class="zone"><span class="ztag">Cours (1 colonne)</span><div class="card" style="margin-bottom:8px"><div class="thumb"></div><div class="cardbody"><div class="line w80 dark"></div><div class="progress"></div><div class="btn sm" style="width:100%"></div></div></div><div class="card"><div class="thumb"></div><div class="cardbody"><div class="line w80 dark"></div><div class="progress"></div></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LECTEUR LECON -->
+<div class="page-block">
+  <div class="caption">3. Lecteur de le&ccedil;on <span>&mdash; vid&eacute;o + curriculum lat&eacute;ral</span></div>
+  <div class="route">GET /student/learn/{courseId}</div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="browserbar"><i></i><i></i><i></i></div>
+        <div style="display:flex">
+          <div class="sidebar"><span style="font-size:8px;color:#94a3b8">&larr; retour</span><div class="line w80 dark" style="margin:6px 0"></div><div class="progress"></div><div class="sectlabel"></div><div class="navitem active"></div><div class="navitem"></div><div class="navitem"></div><div class="navitem"></div><div class="navitem"></div></div>
+          <div style="flex:1">
+            <div class="zone"><span class="ztag">Titre le&ccedil;on</span><div class="h1" style="width:55%"></div></div>
+            <div class="zone"><span class="ztag">Lecteur vid&eacute;o</span><div class="player"></div></div>
+            <div class="zone"><span class="ztag">Contenu texte</span><div class="line w90"></div><div class="line w80"></div><div class="line w70"></div></div>
+            <div class="zone"><span class="ztag">Barre d'action</span><div class="row" style="justify-content:flex-end"><div class="btn"></div></div><div class="lbl">marquer comme termin&eacute;e</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="zone"><span class="ztag">Header + curriculum (burger)</span><div class="nav"><div class="burger"></div><div class="line w60" style="align-self:center"></div></div></div>
+        <div class="zone"><span class="ztag">Vid&eacute;o</span><div class="player sm"></div></div>
+        <div class="zone"><span class="ztag">Contenu</span><div class="line w90"></div><div class="line w70"></div></div>
+        <div class="zone"><span class="ztag">Action</span><div class="btn" style="width:100%"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATS -->
+<div class="page-block">
+  <div class="caption">4. Mes certificats <span>&mdash; grille de cartes</span></div>
+  <div class="route">GET /student/certificates</div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="browserbar"><i></i><i></i><i></i></div>
+        <div style="display:flex">
+          <div class="sidebar"><div class="profile"><div class="avatar"></div></div><div class="navitem"></div><div class="navitem"></div><div class="navitem"></div><div class="navitem active"></div></div>
+          <div style="flex:1">
+            <div class="zone"><span class="ztag">Header</span><div class="h1" style="width:40%"></div></div>
+            <div class="zone"><span class="ztag">Grille de certificats</span><div class="grid3"><div class="card cardbody center"><div class="avatar"></div><div class="line w80" style="margin-top:6px"></div><div class="line w50"></div><div class="btn sm" style="margin-top:4px"></div></div><div class="card cardbody center"><div class="avatar"></div><div class="line w80" style="margin-top:6px"></div><div class="line w50"></div><div class="btn sm" style="margin-top:4px"></div></div><div class="card cardbody center"><div class="avatar"></div><div class="line w80" style="margin-top:6px"></div><div class="line w50"></div><div class="btn sm" style="margin-top:4px"></div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="zone"><span class="ztag">Header + burger</span><div class="nav"><div class="burger"></div><div class="logo"></div></div></div>
+        <div class="zone"><span class="ztag">Certificats (1 col)</span><div class="card cardbody center" style="margin-bottom:8px"><div class="avatar"></div><div class="line w80" style="margin-top:6px"></div><div class="btn sm" style="margin-top:4px"></div></div><div class="card cardbody center"><div class="avatar"></div><div class="line w80" style="margin-top:6px"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="page-block">
+  <div class="caption">5. Quiz <span>&mdash; pleine largeur (pas de sidebar)</span></div>
+  <div class="route">GET /student/quiz/{quizId}</div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="browserbar"><i></i><i></i><i></i></div>
+        <div class="zone"><span class="ztag">Header</span><div class="nav"><div class="logo"></div><div class="spacer"></div><div class="avatar"></div></div></div>
+        <div class="zone alt"><span class="ztag">Infos quiz</span><div class="h1" style="width:45%"></div><div class="row"><div class="pill"></div><div class="pill"></div><div class="pill"></div></div><div class="lbl">nb questions / score requis / tentatives</div></div>
+        <div class="zone"><span class="ztag">Question (carte)</span><div class="line w70 dark"></div><div class="row" style="align-items:center;margin-top:6px"><div class="radio"></div><div class="line w80" style="align-self:center"></div></div><div class="row" style="align-items:center"><div class="radio"></div><div class="line w70" style="align-self:center"></div></div><div class="row" style="align-items:center"><div class="radio"></div><div class="line w60" style="align-self:center"></div></div></div>
+        <div class="zone"><span class="ztag">Question (carte)</span><div class="line w70 dark"></div><div class="row" style="align-items:center;margin-top:6px"><div class="radio"></div><div class="line w80" style="align-self:center"></div></div><div class="row" style="align-items:center"><div class="radio"></div><div class="line w60" style="align-self:center"></div></div></div>
+        <div class="zone center"><span class="ztag">Soumettre</span><div class="btn lg"></div></div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="zone"><span class="ztag">Header</span><div class="nav"><div class="logo"></div><div class="spacer"></div><div class="burger"></div></div></div>
+        <div class="zone alt"><span class="ztag">Infos quiz</span><div class="h1" style="width:70%"></div><div class="row"><div class="pill"></div><div class="pill"></div></div></div>
+        <div class="zone"><span class="ztag">Question</span><div class="line w90 dark"></div><div class="row" style="align-items:center;margin-top:6px"><div class="radio"></div><div class="line w70" style="align-self:center"></div></div><div class="row" style="align-items:center"><div class="radio"></div><div class="line w60" style="align-self:center"></div></div></div>
+        <div class="zone center"><span class="ztag">Soumettre</span><div class="btn" style="width:100%"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

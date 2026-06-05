@@ -1,0 +1,82 @@
+<?php
+// app/Core/Database.php
+// ============================================================
+//  CONNEXION À LA BASE DE DONNÉES (via PDO)
+//  Utilise le patron "Singleton" : une seule connexion partagée dans tout le site.
+// ============================================================
+
+namespace App\Core;
+
+use PDO;          // Importe la classe PDO (outil PHP standard pour parler aux bases SQL).
+use PDOException; // Importe la classe d'exception en cas d'erreur de base.
+
+class Database
+{
+    private static ?Database $instance = null; // L'unique instance (Singleton). null tant qu'elle n'est pas créée.
+    private PDO $pdo;                           // L'objet PDO = la connexion réelle à MySQL.
+
+    // Constructeur "private" : on ne peut pas faire "new Database()" depuis l'extérieur (on passe par getInstance()).
+    private function __construct()
+    {
+        $config = require BASE_PATH . '/config/database.php';                       // Charge le tableau de config (host, dbname...).
+        $dsn = "mysql:host={$config['host']};dbname={$config['dbname']};charset={$config['charset']}"; // Chaîne de connexion.
+        try {
+            // Crée la connexion PDO avec l'identifiant, le mot de passe et les options.
+            $this->pdo = new PDO($dsn, $config['username'], $config['password'], $config['options']);
+        } catch (PDOException $e) {                                                  // En cas d'échec de connexion...
+            die(json_encode(['error' => 'Database connection failed: ' . $e->getMessage()])); // ...on arrête avec un message.
+        }
+    }
+
+    // Renvoie l'instance unique : la crée au premier appel, la réutilise ensuite.
+    public static function getInstance(): Database
+    {
+        if (self::$instance === null) {       // Pas encore créée ?
+            self::$instance = new self();     // On la crée (appel du constructeur privé).
+        }
+        return self::$instance;               // On renvoie l'instance partagée.
+    }
+
+    // Donne accès à l'objet PDO brut si besoin.
+    public function getConnection(): PDO
+    {
+        return $this->pdo;
+    }
+
+    // Exécute une requête SQL préparée (sécurisée) et renvoie l'objet "statement".
+    public function query(string $sql, array $params = []): \PDOStatement
+    {
+        $stmt = $this->pdo->prepare($sql); // Prépare la requête (les "?" seront remplacés en sécurité).
+        $stmt->execute($params);           // Exécute en injectant les valeurs de $params à la place des "?".
+        return $stmt;                      // Renvoie le résultat exécuté.
+    }
+
+    // Récupère UNE seule ligne de résultat (ou null si rien).
+    public function fetch(string $sql, array $params = []): ?array
+    {
+        return $this->query($sql, $params)->fetch() ?: null; // fetch() renvoie une ligne ; "?: null" transforme false en null.
+    }
+
+    // Récupère TOUTES les lignes de résultat (tableau, éventuellement vide).
+    public function fetchAll(string $sql, array $params = []): array
+    {
+        return $this->query($sql, $params)->fetchAll();
+    }
+
+    // Exécute une requête de modification (INSERT/UPDATE/DELETE) et indique si au moins une ligne a changé.
+    public function execute(string $sql, array $params = []): bool
+    {
+        return $this->query($sql, $params)->rowCount() > 0; // rowCount() = nombre de lignes affectées.
+    }
+
+    // Renvoie l'identifiant (id) de la dernière ligne insérée.
+    public function lastInsertId(): string
+    {
+        return $this->pdo->lastInsertId();
+    }
+
+    // --- Gestion des transactions (pour exécuter plusieurs requêtes "tout ou rien") ---
+    public function beginTransaction(): void { $this->pdo->beginTransaction(); } // Démarre une transaction.
+    public function commit(): void { $this->pdo->commit(); }                     // Valide (enregistre) les changements.
+    public function rollback(): void { $this->pdo->rollBack(); }                 // Annule tous les changements en cas de problème.
+}

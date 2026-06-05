@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif;}
+  body{background:transparent;padding:40px;}
+  .page{width:1180px;margin:0 auto;background:#fff;border:2px solid #94a3b8;}
+  .title{font-size:26px;font-weight:700;color:#1e293b;margin:0 auto 6px;width:1180px;}
+  .subtitle{font-size:14px;color:#64748b;margin:0 auto 22px;width:1180px;}
+
+  /* ---- wireframe blocks ---- */
+  .zone{position:relative;border:2px dashed #94a3b8;background:#f8fafc;}
+  .tag{position:absolute;top:8px;left:10px;font-size:11px;font-weight:700;letter-spacing:.5px;
+       color:#fff;background:#475569;padding:3px 8px;border-radius:3px;text-transform:uppercase;}
+  .ph{background:#cbd5e1;border-radius:3px;}
+  .ph-line{background:#cbd5e1;border-radius:3px;height:12px;}
+  .lbl{font-size:12px;color:#64748b;font-style:italic;}
+
+  /* HEADER */
+  .header{display:flex;align-items:center;gap:16px;padding:22px 20px 16px;}
+  .logo{width:120px;height:34px;background:#94a3b8;border-radius:4px;}
+  .nav{display:flex;gap:14px;flex:0 0 auto;}
+  .nav .ph{height:14px;width:70px;}
+  .search{flex:1;height:34px;background:#e2e8f0;border:1px solid #cbd5e1;border-radius:18px;}
+  .profile{display:flex;gap:10px;align-items:center;}
+  .profile .ph{height:32px;width:32px;border-radius:50%;}
+  .profile .btn{height:32px;width:90px;background:#94a3b8;border-radius:4px;}
+
+  /* HERO */
+  .hero{padding:46px 40px;text-align:center;}
+  .hero .h1{height:26px;width:55%;margin:0 auto 14px;background:#94a3b8;border-radius:4px;}
+  .hero .h2{height:14px;width:38%;margin:0 auto 22px;background:#cbd5e1;border-radius:4px;}
+  .hero .cta{height:42px;width:200px;margin:0 auto;background:#475569;border-radius:6px;}
+
+  /* BODY */
+  .body{display:flex;gap:0;}
+  .sidebar{flex:0 0 25%;padding:36px 18px 24px;border-right:2px dashed #94a3b8;}
+  .filter{margin-bottom:18px;}
+  .filter .ph-line{margin-bottom:8px;}
+  .filter .ph-line.w40{width:40%;height:14px;background:#94a3b8;}
+  .filter .ph-line.w80{width:80%;}
+  .filter .ph-line.w60{width:60%;}
+
+  .content{flex:1;padding:36px 24px 24px;}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:6px;}
+  .card{border:1px solid #cbd5e1;border-radius:6px;overflow:hidden;background:#fff;}
+  .card .thumb{height:90px;background:#cbd5e1;}
+  .card .body{padding:12px;display:block;}
+  .card .ph-line{margin-bottom:8px;}
+  .card .ph-line.t{width:90%;height:14px;background:#94a3b8;}
+  .card .ph-line.s{width:60%;}
+  .pagination{display:flex;gap:8px;justify-content:center;margin-top:26px;}
+  .pagination .ph{height:30px;width:30px;border-radius:4px;}
+
+  /* FOOTER */
+  .footer{display:flex;gap:40px;padding:52px 40px 34px;background:#f1f5f9;}
+  .fcol{flex:1;}
+  .fcol .ph-line{margin-bottom:9px;}
+  .fcol .ph-line.head{width:50%;height:14px;background:#94a3b8;margin-bottom:14px;}
+  .fcol .ph-line.l{width:75%;}
+
+  .flow{font-size:11px;color:#94a3b8;text-align:right;margin-right:14px;}
+</style>
+</head>
+<body>
+  <div class="title">Zoning &mdash; EduPlatform (page type, desktop)</div>
+  <div class="subtitle">Emplacement et hi&eacute;rarchie des blocs &mdash; wireframe basse fid&eacute;lit&eacute; (sans d&eacute;tail graphique). Grille 12 colonnes.</div>
+
+  <div class="page">
+
+    <!-- HEADER -->
+    <div class="zone header">
+      <div class="tag">Header &middot; navigation</div>
+      <div style="width:140px"></div>
+      <div class="logo"></div>
+      <div class="nav"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div>
+      <div class="search"></div>
+      <div class="profile"><div class="btn"></div><div class="ph"></div></div>
+    </div>
+
+    <!-- HERO -->
+    <div class="zone hero">
+      <div class="tag">Zone h&eacute;ros &middot; accroche</div>
+      <div class="h1"></div>
+      <div class="h2"></div>
+      <div class="cta"></div>
+      <div class="lbl" style="margin-top:16px">Titre + sous-titre + bouton CTA</div>
+    </div>
+
+    <!-- BODY -->
+    <div class="body">
+      <div class="zone sidebar">
+        <div class="tag">Sidebar &middot; filtres</div>
+        <div style="height:18px"></div>
+        <div class="filter"><div class="ph-line w40"></div><div class="ph-line w80"></div><div class="ph-line w60"></div></div>
+        <div class="filter"><div class="ph-line w40"></div><div class="ph-line w80"></div><div class="ph-line w60"></div></div>
+        <div class="filter"><div class="ph-line w40"></div><div class="ph-line w80"></div><div class="ph-line w60"></div></div>
+        <div class="lbl">Cat&eacute;gorie / niveau / prix / note</div>
+      </div>
+
+      <div class="zone content">
+        <div class="tag">Contenu principal</div>
+        <div style="height:18px"></div>
+        <div class="lbl" style="margin-bottom:6px">Grille de cours / le&ccedil;ons</div>
+        <div class="grid">
+          <div class="card"><div class="thumb"></div><div class="body"><div class="ph-line t"></div><div class="ph-line s"></div></div></div>
+          <div class="card"><div class="thumb"></div><div class="body"><div class="ph-line t"></div><div class="ph-line s"></div></div></div>
+          <div class="card"><div class="thumb"></div><div class="body"><div class="ph-line t"></div><div class="ph-line s"></div></div></div>
+          <div class="card"><div class="thumb"></div><div class="body"><div class="ph-line t"></div><div class="ph-line s"></div></div></div>
+          <div class="card"><div class="thumb"></div><div class="body"><div class="ph-line t"></div><div class="ph-line s"></div></div></div>
+          <div class="card"><div class="thumb"></div><div class="body"><div class="ph-line t"></div><div class="ph-line s"></div></div></div>
+        </div>
+        <div class="pagination"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="zone footer">
+      <div class="tag">Footer &middot; pied de page</div>
+      <div class="fcol"><div class="ph-line head"></div><div class="ph-line l"></div><div class="ph-line l"></div><div class="ph-line l"></div></div>
+      <div class="fcol"><div class="ph-line head"></div><div class="ph-line l"></div><div class="ph-line l"></div><div class="ph-line l"></div></div>
+      <div class="fcol"><div class="ph-line head"></div><div class="ph-line l"></div><div class="ph-line l"></div><div class="ph-line l"></div></div>
+      <div class="fcol"><div class="ph-line head"></div><div class="ph-line l"></div><div class="ph-line l"></div><div class="ph-line l"></div></div>
+    </div>
+
+  </div>
+  <div class="flow" style="width:1180px;margin:10px auto 0">Liens utiles &middot; r&eacute;seaux sociaux &middot; mentions l&eacute;gales</div>
+</body>
+</html>

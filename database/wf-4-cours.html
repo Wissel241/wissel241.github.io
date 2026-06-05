@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="wf.css">
+<style>body{width:1010px;}</style>
+</head><body>
+<div class="doc-title">Wireframe &mdash; Partie 4 : COURS (Espace Formateur)</div>
+<div class="doc-sub">Gestion des cours par le formateur : dashboard, cr&eacute;ation, &eacute;dition avec curriculum.</div>
+
+<!-- DASHBOARD -->
+<div class="page-block">
+  <div class="caption">1. Tableau de bord formateur <span>&mdash; GET /teacher</span></div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="bbar"><i></i><i></i><i></i><div class="url"></div></div>
+        <div class="dash">
+          <div class="side"><div class="pl">Formateur</div><div class="it on"><span class="ic"></span>Tableau de bord</div><div class="it"><span class="ic"></span>Nouveau cours</div><div class="pl">Autre</div><div class="it"><span class="ic"></span>Accueil</div><div class="it"><span class="ic"></span>D&eacute;connexion</div></div>
+          <div class="main" style="padding:12px"><div class="row sb mb"><div><h2 class="h">Espace Formateur</h2><div class="sub">G&eacute;rez vos cours et vos &eacute;tudiants</div></div><span class="b">+ Nouveau cours</span></div>
+            <div class="grid3 mb"><div class="stat"><div class="n">6</div><div class="l">Mes cours</div></div><div class="stat"><div class="n">248</div><div class="l">&Eacute;tudiants</div></div><div class="stat"><div class="n">3 120&euro;</div><div class="l">Revenus</div></div></div>
+            <div class="card"><div class="bd"><div class="t b mb">Mes cours</div><table class="tbl"><tr><th>Cours</th><th>Cat&eacute;gorie</th><th>&Eacute;tudiants</th><th>Statut</th><th>Prix</th><th></th></tr><tr><td>Guide complet PHP 8</td><td>D&eacute;v. Web</td><td>120</td><td><span class="badge gr">Publi&eacute;</span></td><td>49&euro;</td><td><span class="b sm o">&Eacute;diter</span></td></tr><tr><td>API REST avanc&eacute;e</td><td>Backend</td><td>0</td><td><span class="badge or">En attente</span></td><td>59&euro;</td><td><span class="b sm o">&Eacute;diter</span></td></tr><tr><td>HTML &amp; CSS</td><td>HTML/CSS</td><td>128</td><td><span class="badge">Brouillon</span></td><td>Gratuit</td><td><span class="b sm o">&Eacute;diter</span></td></tr></table></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="nav"><div class="burger"><b></b><b></b><b></b></div><span class="brand">EduPlatform</span><div class="sp"></div><span class="b sm">+ Cours</span></div>
+        <div class="sec"><h3 class="h">Espace Formateur</h3><div class="grid3 mt"><div class="stat"><div class="n">6</div><div class="l">Cours</div></div><div class="stat"><div class="n">248</div><div class="l">&Eacute;tud.</div></div><div class="stat"><div class="n">3,1k&euro;</div><div class="l">Revenus</div></div></div></div>
+        <div class="sec"><div class="t b mb">Mes cours</div><div class="card bd mb"><div class="t b">Guide complet PHP 8</div><div class="row sb mt"><span class="badge gr">Publi&eacute;</span><span class="b sm o">&Eacute;diter</span></div></div><div class="card bd"><div class="t b">API REST avanc&eacute;e</div><div class="row sb mt"><span class="badge or">En attente</span><span class="b sm o">&Eacute;diter</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CREATION -->
+<div class="page-block">
+  <div class="caption">2. Cr&eacute;ation d'un cours <span>&mdash; GET /teacher/course/create</span></div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="bbar"><i></i><i></i><i></i><div class="url"></div></div>
+        <div class="dash">
+          <div class="side"><div class="sub">&larr; Retour</div></div>
+          <div class="main" style="padding:12px"><h2 class="h mb">Cr&eacute;er un nouveau cours</h2>
+            <div class="card bd" style="max-width:500px"><span class="lab">Titre du cours</span><div class="inp">Ex : Le guide complet de PHP 8</div><div class="grid2"><div><span class="lab">Cat&eacute;gorie</span><div class="inp sel">Choisir&hellip;</div></div><div><span class="lab">Niveau</span><div class="inp sel">D&eacute;butant</div></div></div><span class="lab">Description courte</span><div class="inp ta">R&eacute;sum&eacute; en une phrase&hellip;</div><span class="lab">Description compl&egrave;te</span><div class="inp ta">D&eacute;tail du programme&hellip;</div><div class="grid2"><div><span class="lab">Pr&eacute;requis</span><div class="inp ta"></div></div><div><span class="lab">Objectifs</span><div class="inp ta"></div></div></div><div class="grid2"><div><span class="lab">Prix (&euro;)</span><div class="inp">0.00</div></div><div><span class="lab">Miniature</span><div class="inp">📎 Choisir un fichier</div></div></div><div class="row" style="justify-content:flex-end"><span class="b o">Annuler</span><span class="b">Cr&eacute;er le cours</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="nav"><div class="burger"><b></b><b></b><b></b></div><span class="brand">EduPlatform</span></div>
+        <div class="sec"><h3 class="h mb">Cr&eacute;er un cours</h3><span class="lab">Titre</span><div class="inp">Titre du cours</div><span class="lab">Cat&eacute;gorie</span><div class="inp sel">Choisir</div><span class="lab">Description</span><div class="inp ta"></div><span class="lab">Prix</span><div class="inp">0.00</div><span class="b blk">Cr&eacute;er le cours</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDITION -->
+<div class="page-block">
+  <div class="caption">3. &Eacute;dition d'un cours <span>&mdash; GET /teacher/course/{id}/edit</span></div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="bbar"><i></i><i></i><i></i><div class="url"></div></div>
+        <div class="dash">
+          <div class="side"><div class="sub">&larr; Retour</div><div class="pl">Statut</div><span class="badge gr">Publi&eacute;</span></div>
+          <div class="main" style="padding:12px"><h2 class="h mb">Modifier : Guide complet PHP 8</h2>
+            <div class="card bd mb"><div class="t b mb">Informations g&eacute;n&eacute;rales</div><span class="lab">Titre</span><div class="inp">Le guide complet de PHP 8</div><div class="grid2"><div><span class="lab">Cat&eacute;gorie</span><div class="inp sel">D&eacute;v. Web</div></div><div><span class="lab">Niveau</span><div class="inp sel">D&eacute;butant</div></div></div><span class="lab">Description</span><div class="inp ta">Ma&icirc;trisez PHP moderne&hellip;</div><div class="row" style="justify-content:flex-end"><span class="b">Enregistrer</span></div></div>
+            <div class="card bd"><div class="row sb mb"><div class="t b">Programme du cours</div><span class="b sm">+ Ajouter un chapitre</span></div><div class="acc"><div class="hd">Chapitre 1 &middot; Introduction <span class="b sm o">+ Le&ccedil;on</span></div><div class="ls"><div class="l"><span class="ic"></span>Pr&eacute;sentation</div><div class="l"><span class="ic"></span>Installation</div></div></div><div class="acc"><div class="hd">Chapitre 2 &middot; Les bases <span class="b sm o">+ Le&ccedil;on</span></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="nav"><div class="burger"><b></b><b></b><b></b></div><span class="brand">EduPlatform</span></div>
+        <div class="sec"><div class="t b mb">Informations g&eacute;n&eacute;rales</div><span class="lab">Titre</span><div class="inp">Guide complet PHP 8</div><div class="inp ta"></div><span class="b blk">Enregistrer</span></div>
+        <div class="sec"><div class="row sb mb"><div class="t b">Programme</div><span class="b sm">+ Chapitre</span></div><div class="acc"><div class="hd">Ch.1 &middot; Introduction</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

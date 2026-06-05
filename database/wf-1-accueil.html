@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="wf.css">
+<style>body{width:1010px;}</style>
+</head><body>
+<div class="doc-title">Wireframe &mdash; Partie 1 : ACCUEIL / PUBLIC</div>
+<div class="doc-sub">Moyenne fid&eacute;lit&eacute; : structure du zoning + contenu r&eacute;el (libell&eacute;s, boutons, donn&eacute;es d'exemple). Gris = pas encore la charte finale.</div>
+
+<!-- ACCUEIL -->
+<div class="page-block">
+  <div class="caption">1. Accueil <span>&mdash; GET /</span></div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="bbar"><i></i><i></i><i></i><div class="url"></div></div>
+        <div class="nav"><span class="brand">EduPlatform</span><a>Accueil</a><a>Formations</a><div class="search">🔍 Rechercher un cours&hellip;</div><div class="sp"></div><a>Connexion</a><span class="b sm">S'inscrire</span></div>
+        <div class="sec hero"><span class="badge bl">N&deg;1 de la formation en ligne</span><h2 class="h" style="font-size:19px;margin-top:6px">Apprenez les comp&eacute;tences de demain</h2><div class="t mut" style="margin-bottom:10px">Des centaines de cours par des formateurs experts</div><div class="row" style="justify-content:center;margin-bottom:14px"><span class="b">Voir les formations</span><span class="b o">S'inscrire gratuitement</span></div><div class="grid4"><div class="stat"><div class="n">12k</div><div class="l">&Eacute;tudiants</div></div><div class="stat"><div class="n">350</div><div class="l">Cours</div></div><div class="stat"><div class="n">80</div><div class="l">Formateurs</div></div><div class="stat"><div class="n">4.8</div><div class="l">Note moy.</div></div></div></div>
+        <div class="sec"><h3 class="h mb">Explorez par cat&eacute;gorie</h3><div class="grid4"><div class="card bd center"><div class="thumb" style="height:24px;border-radius:50%;width:24px;margin:0 auto 5px">▦</div><div class="t b">D&eacute;v. Web</div><div class="sub">42 cours</div></div><div class="card bd center"><div class="thumb" style="height:24px;border-radius:50%;width:24px;margin:0 auto 5px">▦</div><div class="t b">PHP</div><div class="sub">18 cours</div></div><div class="card bd center"><div class="thumb" style="height:24px;border-radius:50%;width:24px;margin:0 auto 5px">▦</div><div class="t b">JavaScript</div><div class="sub">26 cours</div></div><div class="card bd center"><div class="thumb" style="height:24px;border-radius:50%;width:24px;margin:0 auto 5px">▦</div><div class="t b">Bases de donn&eacute;es</div><div class="sub">14 cours</div></div></div></div>
+        <div class="sec"><div class="row sb mb"><h3 class="h">Cours populaires</h3><a class="t mut">Voir tout &rsaquo;</a></div><div class="grid3"><div class="card"><div class="thumb">image</div><div class="bd"><div class="t b">Le guide complet de PHP 8</div><div class="sub">par J. Martin</div><div class="row sb mt"><span class="star">★ 4.8</span><span class="price" style="font-size:12px">49&euro;</span></div></div></div><div class="card"><div class="thumb">image</div><div class="bd"><div class="t b">React de z&eacute;ro &agrave; expert</div><div class="sub">par S. Dubois</div><div class="row sb mt"><span class="star">★ 4.9</span><span class="price" style="font-size:12px">59&euro;</span></div></div></div><div class="card"><div class="thumb">image</div><div class="bd"><div class="t b">MySQL &amp; conception BDD</div><div class="sub">par A. Bernard</div><div class="row sb mt"><span class="star">★ 4.7</span><span class="price" style="font-size:12px">Gratuit</span></div></div></div></div></div>
+        <div class="sec alt center"><h3 class="h">Pr&ecirc;t &agrave; commencer votre apprentissage ?</h3><div class="t mut mb">Rejoignez des milliers d'&eacute;tudiants</div><span class="b">Cr&eacute;er un compte gratuit</span></div>
+        <div class="sec" style="background:#f1f5f9"><div class="row"><div class="col"><div class="t b">EduPlatform</div><div class="sub">Apprenez &agrave; votre rythme.</div></div><div class="col"><div class="t b mb">Formations</div><div class="sub">Tous les cours</div><div class="sub">Cat&eacute;gories</div></div><div class="col"><div class="t b mb">Plateforme</div><div class="sub">&Agrave; propos</div><div class="sub">Connexion</div></div></div><div class="sub center" style="margin-top:8px">&copy; 2026 EduPlatform &mdash; Mentions l&eacute;gales</div></div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="nav"><span class="brand">EduPlatform</span><div class="sp"></div><div class="burger"><b></b><b></b><b></b></div></div>
+        <div class="sec hero"><span class="badge bl">N&deg;1 en France</span><h3 class="h" style="margin-top:5px">Apprenez les comp&eacute;tences de demain</h3><div class="sub mb">Cours par des experts</div><span class="b blk mb">Voir les formations</span><div class="grid2"><div class="stat"><div class="n">12k</div><div class="l">&Eacute;tudiants</div></div><div class="stat"><div class="n">350</div><div class="l">Cours</div></div></div></div>
+        <div class="sec"><h3 class="h mb">Cat&eacute;gories</h3><div class="grid2"><div class="card bd center"><div class="t b">D&eacute;v. Web</div><div class="sub">42</div></div><div class="card bd center"><div class="t b">PHP</div><div class="sub">18</div></div></div></div>
+        <div class="sec"><h3 class="h mb">Cours populaires</h3><div class="card mb"><div class="thumb">image</div><div class="bd"><div class="t b">Guide complet PHP 8</div><div class="row sb"><span class="star">★4.8</span><span class="price" style="font-size:11px">49&euro;</span></div></div></div></div>
+        <div class="sec alt center"><span class="b blk">Cr&eacute;er un compte</span></div>
+        <div class="sec" style="background:#f1f5f9"><div class="t b">EduPlatform</div><div class="sub">Tous les cours &middot; &Agrave; propos</div><div class="sub">&copy; 2026</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATALOGUE -->
+<div class="page-block">
+  <div class="caption">2. Catalogue des cours <span>&mdash; GET /courses</span></div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="bbar"><i></i><i></i><i></i><div class="url"></div></div>
+        <div class="nav"><span class="brand">EduPlatform</span><a>Accueil</a><a>Formations</a><div class="search">🔍 Rechercher&hellip;</div><div class="sp"></div><a>Connexion</a></div>
+        <div class="sec alt"><h2 class="h">Toutes les formations</h2><div class="sub">142 cours disponibles</div></div>
+        <div class="dash">
+          <div class="side" style="flex:0 0 200px;width:200px;background:#fff;border-right:1px solid #e2e8f0"><div class="card bd"><div class="t b mb">Filtres</div><span class="lab">Recherche</span><div class="inp">mot-cl&eacute;&hellip;</div><span class="lab">Cat&eacute;gorie</span><div class="inp sel">Toutes</div><span class="lab">Niveau</span><div class="inp sel">Tous</div><div class="row"><span class="b sm">Appliquer</span><span class="b sm o">R&eacute;init.</span></div></div></div>
+          <div class="main" style="padding:12px"><div class="grid3"><div class="card"><div class="thumb">image</div><div class="bd"><div class="t b">Guide complet PHP 8</div><div class="sub">J. Martin</div><div class="row sb mt"><span class="star">★4.8</span><span class="price" style="font-size:11px">49&euro;</span></div></div></div><div class="card"><div class="thumb">image</div><div class="bd"><div class="t b">React expert</div><div class="sub">S. Dubois</div><div class="row sb mt"><span class="star">★4.9</span><span class="price" style="font-size:11px">59&euro;</span></div></div></div><div class="card"><div class="thumb">image</div><div class="bd"><div class="t b">MySQL &amp; BDD</div><div class="sub">A. Bernard</div><div class="row sb mt"><span class="star">★4.7</span><span class="price" style="font-size:11px">Gratuit</span></div></div></div><div class="card"><div class="thumb">image</div><div class="bd"><div class="t b">CSS moderne</div><div class="sub">M. Petit</div><div class="row sb mt"><span class="star">★4.6</span><span class="price" style="font-size:11px">39&euro;</span></div></div></div><div class="card"><div class="thumb">image</div><div class="bd"><div class="t b">Node.js API REST</div><div class="sub">L. Roy</div><div class="row sb mt"><span class="star">★4.8</span><span class="price" style="font-size:11px">45&euro;</span></div></div></div><div class="card"><div class="thumb">image</div><div class="bd"><div class="t b">Python ML</div><div class="sub">K. Nguyen</div><div class="row sb mt"><span class="star">★4.9</span><span class="price" style="font-size:11px">69&euro;</span></div></div></div></div><div class="row" style="justify-content:center;margin-top:10px"><span class="b sm o">&lsaquo;</span><span class="b sm">1</span><span class="b sm o">2</span><span class="b sm o">3</span><span class="b sm o">&rsaquo;</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="nav"><span class="brand">EduPlatform</span><div class="sp"></div><div class="burger"><b></b><b></b><b></b></div></div>
+        <div class="sec alt"><h3 class="h">Formations</h3><div class="sub">142 cours</div></div>
+        <div class="sec"><div class="inp sel">Filtres &amp; tri</div></div>
+        <div class="sec"><div class="card mb"><div class="thumb">image</div><div class="bd"><div class="t b">Guide complet PHP 8</div><div class="row sb"><span class="star">★4.8</span><span class="price" style="font-size:11px">49&euro;</span></div></div></div><div class="card"><div class="thumb">image</div><div class="bd"><div class="t b">React expert</div><div class="row sb"><span class="star">★4.9</span><span class="price" style="font-size:11px">59&euro;</span></div></div></div><div class="row" style="justify-content:center;margin-top:8px"><span class="b sm">1</span><span class="b sm o">2</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL COURS -->
+<div class="page-block">
+  <div class="caption">3. D&eacute;tail d'un cours <span>&mdash; GET /courses/{slug}</span></div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="bbar"><i></i><i></i><i></i><div class="url"></div></div>
+        <div class="nav"><span class="brand">EduPlatform</span><a>Accueil</a><a>Formations</a><div class="sp"></div><a>Connexion</a></div>
+        <div class="sec alt"><div class="row" style="gap:14px"><div class="col"><span class="badge bl">D&eacute;veloppement Web</span><h2 class="h" style="margin-top:6px">Le guide complet de PHP 8</h2><div class="t mut mb">Ma&icirc;trisez PHP moderne et construisez des applications web.</div><div class="t"><span class="star">★ 4.8</span> (320 avis) &middot; 8 chapitres &middot; 42 le&ccedil;ons &middot; Niveau d&eacute;butant</div><div class="row ac mt"><span class="av"></span><span class="t b">Jean Martin</span></div></div>
+          <div class="card bd" style="flex:0 0 210px"><div class="thumb tall">aper&ccedil;u</div><div class="price mt">49&euro;</div><span class="b blk mt mb">S'inscrire / Acheter</span><div class="li">Acc&egrave;s &agrave; vie</div><div class="li">Certificat de r&eacute;ussite</div><div class="li">42 le&ccedil;ons en vid&eacute;o</div><div class="note">🔒 Paiement s&eacute;curis&eacute; Stripe</div></div></div>
+        </div>
+        <div class="sec"><h3 class="h mb">Description</h3><div class="t">Ce cours couvre la syntaxe PHP, la POO, l'acc&egrave;s aux bases de donn&eacute;es et la cr&eacute;ation d'un projet complet&hellip;</div></div>
+        <div class="sec"><h3 class="h mb">Ce que vous allez apprendre</h3><div class="grid2"><div class="li">Les fondamentaux de PHP 8</div><div class="li">La programmation orient&eacute;e objet</div><div class="li">MySQL avec PDO</div><div class="li">Construire un projet MVC</div></div></div>
+        <div class="sec"><h3 class="h mb">Programme du cours</h3><div class="acc"><div class="hd">Chapitre 1 &middot; Introduction <span class="sub">3 le&ccedil;ons</span></div><div class="ls"><div class="l"><span class="ic"></span>Pr&eacute;sentation &middot; 5 min</div><div class="l"><span class="ic"></span>Installation &middot; 8 min</div></div></div><div class="acc"><div class="hd">Chapitre 2 &middot; Les bases <span class="sub">6 le&ccedil;ons</span></div></div></div>
+        <div class="sec"><h3 class="h mb">Avis des &eacute;tudiants</h3><div class="row ac"><span class="av"></span><div class="col"><div class="t b">Marie L. <span class="star">★★★★★</span></div><div class="t mut">Excellent cours, tr&egrave;s clair !</div></div></div></div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="nav"><span class="brand">EduPlatform</span><div class="sp"></div><div class="burger"><b></b><b></b><b></b></div></div>
+        <div class="sec alt"><span class="badge bl">D&eacute;v. Web</span><h3 class="h" style="margin-top:5px">Guide complet de PHP 8</h3><div class="t"><span class="star">★4.8</span> &middot; 42 le&ccedil;ons</div></div>
+        <div class="sec"><div class="card bd"><div class="thumb">aper&ccedil;u</div><div class="price mt">49&euro;</div><span class="b blk mt">S'inscrire / Acheter</span><div class="li mt">Acc&egrave;s &agrave; vie</div><div class="li">Certificat</div></div></div>
+        <div class="sec"><h3 class="h mb">Description</h3><div class="t">Ma&icirc;trisez PHP moderne&hellip;</div></div>
+        <div class="sec"><h3 class="h mb">Programme</h3><div class="acc"><div class="hd">Ch.1 &middot; Introduction <span class="sub">3</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div class="page-block">
+  <div class="caption">4 &middot; 5 &middot; 6. Connexion / Inscription / Mot de passe oubli&eacute; <span>&mdash; /auth/login &middot; /auth/register &middot; /auth/forgot</span></div>
+  <div class="devices">
+    <div><div class="devlabel">Connexion</div>
+      <div class="frame desk" style="flex:0 0 320px;width:320px"><div class="bbar"><i></i><i></i><i></i><div class="url"></div></div>
+        <div class="authwrap"><div class="authcard"><div class="brand mb">EduPlatform</div><h3 class="h">Bon retour !</h3><div class="sub mb">Connectez-vous &agrave; votre compte</div><div style="text-align:left"><span class="lab">Email</span><div class="inp">vous@email.com</div><div class="row sb"><span class="lab">Mot de passe</span><span class="sub">Oubli&eacute; ?</span></div><div class="inp">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div></div><span class="b blk">Se connecter</span><div class="sub mt">Pas de compte ? <b>S'inscrire</b></div><div class="flash" style="background:#f1f5f9;text-align:left;margin:10px 0 0">D&eacute;mo : admin@elearning.com</div></div></div>
+      </div>
+    </div>
+    <div><div class="devlabel">Inscription</div>
+      <div class="frame desk" style="flex:0 0 320px;width:320px"><div class="bbar"><i></i><i></i><i></i><div class="url"></div></div>
+        <div class="authwrap"><div class="authcard"><div class="brand mb">EduPlatform</div><h3 class="h">Cr&eacute;er un compte</h3><div class="sub mb">Rejoignez-nous gratuitement</div><div style="text-align:left"><div class="grid2"><div><span class="lab">Pr&eacute;nom</span><div class="inp">Jean</div></div><div><span class="lab">Nom</span><div class="inp">Dupont</div></div></div><span class="lab">Email</span><div class="inp">vous@email.com</div><span class="lab">Je suis</span><div class="row mb"><span class="b sm">&Eacute;tudiant</span><span class="b sm o">Formateur</span></div><span class="lab">Mot de passe</span><div class="inp">&bull;&bull;&bull;&bull;&bull;&bull;</div></div><span class="b blk">Cr&eacute;er mon compte</span><div class="sub mt">D&eacute;j&agrave; inscrit ? <b>Connexion</b></div></div></div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile (les 3)</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="authwrap" style="padding:14px 8px"><div class="authcard full"><div class="brand mb">EduPlatform</div><h3 class="h">Mot de passe oubli&eacute;</h3><div class="sub mb">Recevez un lien de r&eacute;init.</div><div style="text-align:left"><span class="lab">Email</span><div class="inp">vous@email.com</div></div><span class="b blk">Envoyer le lien</span><div class="sub mt">&larr; Retour &agrave; la connexion</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

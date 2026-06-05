@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="wf.css">
+<style>body{width:1010px;}</style>
+</head><body>
+<div class="doc-title">Wireframe &mdash; Partie 2 : UTILISATEUR (&Eacute;tudiant)</div>
+<div class="doc-sub">Espace connect&eacute; &eacute;tudiant. Sidebar de navigation (repli&eacute;e en burger sur mobile).</div>
+
+<!-- DASHBOARD -->
+<div class="page-block">
+  <div class="caption">1. Tableau de bord &eacute;tudiant <span>&mdash; GET /student</span></div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="bbar"><i></i><i></i><i></i><div class="url"></div></div>
+        <div class="dash">
+          <div class="side"><div class="row ac mb"><span class="av"></span><div><div class="t b" style="font-size:10px">Marie L.</div><div class="sub">&Eacute;tudiant</div></div></div><div class="pl">Navigation</div><div class="it on"><span class="ic"></span>Tableau de bord</div><div class="it"><span class="ic"></span>Mes cours</div><div class="it"><span class="ic"></span>Catalogue</div><div class="it"><span class="ic"></span>Certificats</div><div class="pl">Compte</div><div class="it"><span class="ic"></span>D&eacute;connexion</div></div>
+          <div class="main" style="padding:12px"><div class="row sb mb"><div><h2 class="h">Bonjour Marie 👋</h2><div class="sub">Reprenez l&agrave; o&ugrave; vous vous &ecirc;tes arr&ecirc;t&eacute;e</div></div><span class="b">Parcourir les cours</span></div>
+            <div class="grid4 mb"><div class="stat"><div class="n">5</div><div class="l">Cours inscrits</div></div><div class="stat"><div class="n">2</div><div class="l">Termin&eacute;s</div></div><div class="stat"><div class="n">2</div><div class="l">Certificats</div></div><div class="stat"><div class="n">8</div><div class="l">Quiz pass&eacute;s</div></div></div>
+            <div class="card mb"><div class="bd"><div class="t b mb">Cours en cours</div><div class="row ac mb"><div class="thumb" style="width:54px;height:34px">img</div><div class="col"><div class="t b">Le guide complet de PHP 8</div><div class="sub">D&eacute;veloppement Web</div><div class="prog"><i style="width:65%"></i></div></div><div class="t b">65%</div></div><div class="row ac"><div class="thumb" style="width:54px;height:34px">img</div><div class="col"><div class="t b">React de z&eacute;ro &agrave; expert</div><div class="prog"><i style="width:30%"></i></div></div><div class="t b">30%</div></div></div></div>
+            <div class="card"><div class="bd"><div class="t b mb">Notifications</div><div class="t">🔔 Nouveau chapitre ajout&eacute; &agrave; &laquo; React &raquo;</div><div class="t">🏆 Certificat d&eacute;bloqu&eacute; : MySQL</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="nav"><div class="burger"><b></b><b></b><b></b></div><span class="brand">EduPlatform</span><div class="sp"></div><span class="av"></span></div>
+        <div class="sec"><h3 class="h">Bonjour Marie 👋</h3><div class="grid2 mt"><div class="stat"><div class="n">5</div><div class="l">Inscrits</div></div><div class="stat"><div class="n">2</div><div class="l">Termin&eacute;s</div></div><div class="stat"><div class="n">2</div><div class="l">Certificats</div></div><div class="stat"><div class="n">8</div><div class="l">Quiz</div></div></div></div>
+        <div class="sec"><div class="t b mb">Cours en cours</div><div class="row ac"><div class="thumb" style="width:44px;height:30px">img</div><div class="col"><div class="t b">PHP 8</div><div class="prog"><i style="width:65%"></i></div></div><div class="t b">65%</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MES COURS -->
+<div class="page-block">
+  <div class="caption">2. Mes formations <span>&mdash; GET /student/courses</span></div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="bbar"><i></i><i></i><i></i><div class="url"></div></div>
+        <div class="dash">
+          <div class="side"><div class="pl">Navigation</div><div class="it"><span class="ic"></span>Tableau de bord</div><div class="it on"><span class="ic"></span>Mes cours</div><div class="it"><span class="ic"></span>Catalogue</div><div class="it"><span class="ic"></span>Certificats</div></div>
+          <div class="main" style="padding:12px"><div class="row sb mb"><div><h2 class="h">Mes formations</h2><div class="sub">5 cours en cours</div></div><span class="b o">Trouver un cours</span></div>
+            <div class="grid3"><div class="card"><div class="thumb">img</div><div class="bd"><span class="badge">D&eacute;butant</span><div class="t b mt">Guide complet PHP 8</div><div class="sub">J. Martin</div><div class="prog"><i style="width:65%"></i></div><span class="b sm blk">Continuer (65%)</span></div></div><div class="card"><div class="thumb">img</div><div class="bd"><span class="badge">Interm.</span><div class="t b mt">React expert</div><div class="sub">S. Dubois</div><div class="prog"><i style="width:30%"></i></div><span class="b sm blk">Continuer (30%)</span></div></div><div class="card"><div class="thumb">img</div><div class="bd"><span class="badge">D&eacute;butant</span><div class="t b mt">MySQL &amp; BDD</div><div class="sub">A. Bernard</div><div class="prog"><i style="width:100%"></i></div><span class="b sm o blk">Termin&eacute; ✓</span></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="nav"><div class="burger"><b></b><b></b><b></b></div><span class="brand">EduPlatform</span></div>
+        <div class="sec"><h3 class="h mb">Mes formations</h3><div class="card mb"><div class="thumb">img</div><div class="bd"><div class="t b">Guide complet PHP 8</div><div class="prog"><i style="width:65%"></i></div><span class="b sm blk">Continuer (65%)</span></div></div><div class="card"><div class="thumb">img</div><div class="bd"><div class="t b">React expert</div><div class="prog"><i style="width:30%"></i></div></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LECTEUR LECON -->
+<div class="page-block">
+  <div class="caption">3. Lecteur de le&ccedil;on <span>&mdash; GET /student/learn/{courseId}</span></div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="bbar"><i></i><i></i><i></i><div class="url"></div></div>
+        <div class="dash">
+          <div class="side"><div class="sub">&larr; Retour au cours</div><div class="t b mt">Guide complet PHP 8</div><div class="prog"><i style="width:65%"></i></div><div class="sub">65% termin&eacute;</div><div class="pl">Chapitre 1</div><div class="it on"><span class="ic"></span>Pr&eacute;sentation</div><div class="it"><span class="ic"></span>Installation</div><div class="pl">Chapitre 2</div><div class="it"><span class="ic"></span>Variables</div><div class="it"><span class="ic"></span>Conditions</div></div>
+          <div class="main" style="padding:12px"><h2 class="h mb">Le&ccedil;on : Installation de PHP <span class="sub">&middot; 8 min</span></h2><div class="player mb"></div><div class="t b mb">Contenu</div><div class="t">Dans cette le&ccedil;on, nous installons PHP 8 et configurons l'environnement de d&eacute;veloppement local avec XAMPP&hellip;</div><div class="row" style="justify-content:flex-end;margin-top:10px"><span class="b">Marquer comme termin&eacute;e ✓</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="nav"><div class="burger"><b></b><b></b><b></b></div><span class="t b">Programme du cours</span></div>
+        <div class="sec"><div class="t b mb">Installation de PHP</div><div class="player sm mb"></div><div class="t">Nous installons PHP 8 et XAMPP&hellip;</div><span class="b blk mt">Marquer termin&eacute;e ✓</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATS -->
+<div class="page-block">
+  <div class="caption">4. Mes certificats <span>&mdash; GET /student/certificates</span></div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="bbar"><i></i><i></i><i></i><div class="url"></div></div>
+        <div class="dash">
+          <div class="side"><div class="it"><span class="ic"></span>Tableau de bord</div><div class="it"><span class="ic"></span>Mes cours</div><div class="it"><span class="ic"></span>Catalogue</div><div class="it on"><span class="ic"></span>Certificats</div></div>
+          <div class="main" style="padding:12px"><h2 class="h mb">Mes certificats <span class="sub">&middot; 2 obtenus</span></h2><div class="grid3"><div class="card bd center"><div style="font-size:22px">🏆</div><div class="t b">MySQL &amp; BDD</div><div class="sub" style="font-family:monospace">CERT-2026-00142</div><div class="sub">D&eacute;livr&eacute; le 12/03/2026</div><span class="b sm o mt">T&eacute;l&eacute;charger PDF</span></div><div class="card bd center"><div style="font-size:22px">🏆</div><div class="t b">CSS moderne</div><div class="sub" style="font-family:monospace">CERT-2026-00098</div><div class="sub">D&eacute;livr&eacute; le 05/02/2026</div><span class="b sm o mt">T&eacute;l&eacute;charger PDF</span></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="nav"><div class="burger"><b></b><b></b><b></b></div><span class="brand">EduPlatform</span></div>
+        <div class="sec"><h3 class="h mb">Mes certificats</h3><div class="card bd center mb"><div style="font-size:20px">🏆</div><div class="t b">MySQL &amp; BDD</div><div class="sub" style="font-family:monospace">CERT-2026-00142</div><span class="b sm o mt">T&eacute;l&eacute;charger</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="page-block">
+  <div class="caption">5. Quiz <span>&mdash; GET /student/quiz/{quizId} (pleine largeur)</span></div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="bbar"><i></i><i></i><i></i><div class="url"></div></div>
+        <div class="nav"><span class="brand">EduPlatform</span><div class="sp"></div><span class="av"></span></div>
+        <div class="sec alt"><h2 class="h">Quiz : Les bases de PHP</h2><div class="t mut">10 questions &middot; Score requis 70% &middot; 3 tentatives &middot; Meilleur score : 80%</div></div>
+        <div class="sec"><div class="card"><div class="bd"><div class="row sb mb"><div class="t b">Question 1 &middot; Quelle balise ouvre du code PHP ?</div><span class="badge">1 pt</span></div><div class="opt"><span class="rad"></span>&lt;php&gt;</div><div class="opt"><span class="rad"></span>&lt;?php</div><div class="opt"><span class="rad"></span>{{ php }}</div></div></div></div>
+        <div class="sec"><div class="card"><div class="bd"><div class="row sb mb"><div class="t b">Question 2 &middot; S&eacute;lectionnez les types num&eacute;riques</div><span class="badge or">choix multiple</span></div><div class="opt"><span class="chk"></span>int</div><div class="opt"><span class="chk"></span>float</div><div class="opt"><span class="chk"></span>string</div></div></div></div>
+        <div class="sec center"><span class="b">Valider mes r&eacute;ponses</span></div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="nav"><span class="brand">EduPlatform</span><div class="sp"></div><div class="burger"><b></b><b></b><b></b></div></div>
+        <div class="sec alt"><h3 class="h">Quiz : Les bases de PHP</h3><div class="sub">10 questions &middot; 70%</div></div>
+        <div class="sec"><div class="card bd"><div class="t b mb">Q1 &middot; Quelle balise ouvre PHP ?</div><div class="opt"><span class="rad"></span>&lt;?php</div><div class="opt"><span class="rad"></span>&lt;php&gt;</div></div></div>
+        <div class="sec center"><span class="b blk">Valider mes r&eacute;ponses</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

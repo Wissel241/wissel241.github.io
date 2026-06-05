@@ -1,0 +1,30 @@
+# ============================================================
+#  .gitignore — fichiers à NE PAS envoyer sur GitHub
+# ============================================================
+
+# --- Secrets / configuration sensible (clés Stripe, identifiants BDD) ---
+config/stripe.php
+config/database.php
+
+# --- Fichiers uploadés par les utilisateurs ---
+public/assets/uploads/*
+!public/assets/uploads/.gitkeep
+
+# --- Dépendances (réinstallables) ---
+/vendor/
+/node_modules/
+
+# --- Fichiers de travail / présentation (optionnel) ---
+docs/*.html
+docs/edge_*_profile/
+
+# --- Système & éditeurs ---
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# --- Temporaire ---
+*.tmp
+*.cache

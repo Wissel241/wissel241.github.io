@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="wireframe.css">
+<style>body{width:1010px;}</style>
+</head><body>
+<div class="doc-title">Zoning &mdash; Partie 3 : PAIEMENT</div>
+<div class="doc-sub">Tunnel d'achat via <b>Stripe Checkout</b>. &Agrave; noter : succ&egrave;s et annulation n'ont <b>pas de page d&eacute;di&eacute;e</b> &mdash; ce sont des <b>messages flash</b> + redirection.</div>
+<div class="legend"><b>Vert</b> = message de succ&egrave;s &middot; <b>jaune</b> = message d'info/annulation &middot; la page Stripe est <b>externe</b> (h&eacute;berg&eacute;e par Stripe).</div>
+
+<!-- 1. RECAP / DECLENCHEMENT -->
+<div class="page-block">
+  <div class="caption">1. R&eacute;capitulatif d'achat <span>&mdash; carte sur la fiche cours (d&eacute;clenche le paiement)</span></div>
+  <div class="route">GET /courses/{slug} &rarr; bouton &laquo; Payer &raquo; &rarr; GET /student/checkout/{courseId}</div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="browserbar"><i></i><i></i><i></i></div>
+        <div class="zone"><span class="ztag">Header</span><div class="nav"><div class="logo"></div><div class="spacer"></div><div class="avatar"></div></div></div>
+        <div class="zone alt"><span class="ztag">En-t&ecirc;te cours</span><div class="row"><div class="col"><div class="h1" style="width:70%"></div><div class="line w80"></div></div>
+          <div class="card cardbody" style="flex:0 0 220px"><div class="thumb tall"></div>
+            <div class="row" style="align-items:center;margin:6px 0"><div class="h1" style="width:40%;margin:0"></div><div class="spacer"></div><div class="line w40"></div></div>
+            <div class="btn lg" style="width:100%;background:#16a34a"></div>
+            <div class="lbl">Bouton &laquo; Proc&eacute;der au paiement &raquo;</div>
+            <div class="row" style="margin-top:6px;align-items:center"><div class="pill" style="width:14px;height:14px"></div><div class="line w70" style="align-self:center"></div></div>
+            <div class="lbl">badge s&eacute;curis&eacute; Stripe</div>
+          </div></div>
+        </div>
+        <div class="zone"><span class="ztag">Avantages (acc&egrave;s &agrave; vie, certificat, n le&ccedil;ons)</span><div class="line w80"></div><div class="line w70"></div></div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="zone"><span class="ztag">Header</span><div class="nav"><div class="logo"></div><div class="spacer"></div><div class="burger"></div></div></div>
+        <div class="zone alt"><span class="ztag">En-t&ecirc;te</span><div class="h1" style="width:80%"></div></div>
+        <div class="zone"><span class="ztag">Carte d'achat</span><div class="card cardbody"><div class="thumb"></div><div class="h1" style="width:40%;margin:6px 0"></div><div class="btn lg" style="width:100%;background:#16a34a"></div><div class="line w70" style="margin-top:6px"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. STRIPE CHECKOUT -->
+<div class="page-block">
+  <div class="caption">2. Stripe Checkout <span>&mdash; page externe h&eacute;berg&eacute;e par Stripe (hors de notre site)</span></div>
+  <div class="route">checkout.stripe.com &mdash; redirection automatique</div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk" style="flex:0 0 460px;width:460px"><div class="browserbar"><i></i><i></i><i></i></div>
+        <div class="row" style="gap:0">
+          <div class="zone alt" style="flex:1"><span class="ztag">R&eacute;capitulatif</span><div class="line w60"></div><div class="thumb tall" style="width:70%;margin:8px 0"></div><div class="h1" style="width:40%"></div><div class="line w50"></div></div>
+          <div class="zone" style="flex:1"><span class="ztag">Formulaire de paiement</span><div class="flabel"></div><div class="field"></div><div class="flabel"></div><div class="field"></div><div class="grid2"><div class="field"></div><div class="field"></div></div><div class="btn lg" style="width:100%;background:#635bff"></div><div class="lbl">e-mail / n&deg; carte / exp / CVC / Payer</div></div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="zone alt"><span class="ztag">R&eacute;cap</span><div class="h1" style="width:60%"></div><div class="line w50"></div></div>
+        <div class="zone"><span class="ztag">Paiement</span><div class="field"></div><div class="field"></div><div class="grid2"><div class="field"></div><div class="field"></div></div><div class="btn lg" style="width:100%;background:#635bff"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. SUCCES -->
+<div class="page-block">
+  <div class="caption">3. Paiement r&eacute;ussi <span>&mdash; message flash vert + redirection vers le lecteur de le&ccedil;on</span></div>
+  <div class="route">GET /student/payment/success &rarr; redirige vers /student/learn/{courseId}</div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="browserbar"><i></i><i></i><i></i></div>
+        <div class="zone"><span class="ztag">Header</span><div class="nav"><div class="logo"></div><div class="spacer"></div><div class="avatar"></div></div></div>
+        <div class="flash"></div>
+        <div class="lbl" style="margin:0 10px 6px">&laquo; Paiement r&eacute;ussi ! Vous &ecirc;tes inscrit au cours &raquo;</div>
+        <div style="display:flex">
+          <div class="sidebar"><div class="line w80 dark" style="margin-bottom:6px"></div><div class="progress"></div><div class="navitem active"></div><div class="navitem"></div><div class="navitem"></div></div>
+          <div style="flex:1"><div class="zone"><span class="ztag">Lecteur de le&ccedil;on (cours d&eacute;bloqu&eacute;)</span><div class="player sm"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="zone"><span class="ztag">Header</span><div class="nav"><div class="burger"></div><div class="logo"></div></div></div>
+        <div class="flash"></div>
+        <div class="zone"><span class="ztag">Lecteur</span><div class="player sm"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. ANNULE -->
+<div class="page-block">
+  <div class="caption">4. Paiement annul&eacute; <span>&mdash; message flash jaune + retour &agrave; la fiche cours</span></div>
+  <div class="route">GET /student/payment/cancel &rarr; redirige vers la fiche cours</div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="browserbar"><i></i><i></i><i></i></div>
+        <div class="zone"><span class="ztag">Header</span><div class="nav"><div class="logo"></div><div class="spacer"></div><div class="avatar"></div></div></div>
+        <div class="flash warn"></div>
+        <div class="lbl" style="margin:0 10px 6px">&laquo; Paiement annul&eacute; &raquo;</div>
+        <div class="zone alt"><span class="ztag">Retour fiche cours</span><div class="row"><div class="col"><div class="h1" style="width:70%"></div><div class="line w80"></div></div><div class="card cardbody" style="flex:0 0 200px"><div class="thumb tall"></div><div class="btn lg" style="width:100%;background:#16a34a;margin-top:6px"></div></div></div></div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="zone"><span class="ztag">Header</span><div class="nav"><div class="logo"></div><div class="spacer"></div><div class="burger"></div></div></div>
+        <div class="flash warn"></div>
+        <div class="zone"><span class="ztag">Fiche cours</span><div class="card cardbody"><div class="thumb"></div><div class="btn lg" style="width:100%;background:#16a34a;margin-top:6px"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

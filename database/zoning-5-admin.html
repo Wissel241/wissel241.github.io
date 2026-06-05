@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="wireframe.css">
+<style>body{width:1010px;}</style>
+</head><body>
+<div class="doc-title">Zoning &mdash; Partie 5 : ADMIN</div>
+<div class="doc-sub">Panneau d'administration. Sidebar &laquo; ADMIN PANEL &raquo; commune &agrave; toutes les pages (Dashboard, Users, Courses, Cat&eacute;gories).</div>
+<div class="legend"><b>Sidebar admin</b> = menu vertical &middot; <b>tableaux</b> = listes de donn&eacute;es avec actions &middot; sur mobile : burger + tableaux en cartes.</div>
+
+<!-- DASHBOARD ADMIN -->
+<div class="page-block">
+  <div class="caption">1. Tableau de bord admin <span>&mdash; statistiques globales</span></div>
+  <div class="route">GET /admin</div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="browserbar"><i></i><i></i><i></i></div>
+        <div style="display:flex">
+          <div class="sidebar"><div class="sectlabel" style="width:70%"></div><div class="navitem active"></div><div class="navitem"></div><div class="navitem"></div><div class="navitem"></div><div class="sectlabel"></div><div class="navitem"></div><div class="navitem"></div></div>
+          <div style="flex:1">
+            <div class="zone"><span class="ztag">Header</span><div class="h1" style="width:40%"></div></div>
+            <div class="zone"><span class="ztag">Stats (4)</span><div class="grid4"><div class="stat"><div class="n"></div><div class="t"></div></div><div class="stat"><div class="n"></div><div class="t"></div></div><div class="stat"><div class="n"></div><div class="t"></div></div><div class="stat"><div class="n"></div><div class="t"></div></div></div></div>
+            <div class="row" style="gap:0">
+              <div class="zone" style="flex:1"><span class="ztag">Utilisateurs r&eacute;cents</span><div class="row" style="align-items:center;margin-bottom:5px"><div class="avatar"></div><div class="col"><div class="line w70"></div></div><div class="pill"></div></div><div class="row" style="align-items:center"><div class="avatar"></div><div class="col"><div class="line w70"></div></div><div class="pill"></div></div></div>
+              <div class="zone" style="flex:1"><span class="ztag">Cours r&eacute;cents</span><div class="trow"></div><div class="trow"></div><div class="trow"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="zone"><span class="ztag">Header + burger</span><div class="nav"><div class="burger"></div><div class="logo"></div></div></div>
+        <div class="zone"><span class="ztag">Stats (2&times;2)</span><div class="grid2"><div class="stat"><div class="n"></div></div><div class="stat"><div class="n"></div></div><div class="stat"><div class="n"></div></div><div class="stat"><div class="n"></div></div></div></div>
+        <div class="zone"><span class="ztag">Users r&eacute;cents</span><div class="row" style="align-items:center"><div class="avatar"></div><div class="col"><div class="line w70"></div></div></div></div>
+        <div class="zone"><span class="ztag">Cours r&eacute;cents</span><div class="trow"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UTILISATEURS -->
+<div class="page-block">
+  <div class="caption">2. Utilisateurs <span>&mdash; recherche + tableau + actions</span></div>
+  <div class="route">GET /admin/users</div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="browserbar"><i></i><i></i><i></i></div>
+        <div style="display:flex">
+          <div class="sidebar"><div class="sectlabel" style="width:70%"></div><div class="navitem"></div><div class="navitem active"></div><div class="navitem"></div><div class="navitem"></div></div>
+          <div style="flex:1">
+            <div class="zone"><span class="ztag">Header</span><div class="h1" style="width:35%"></div></div>
+            <div class="zone"><span class="ztag">Recherche</span><div class="row"><div class="search"></div><div class="btn sm"></div></div></div>
+            <div class="zone"><span class="ztag">Tableau utilisateurs</span><div class="thead"></div><div class="trow"></div><div class="trow"></div><div class="trow"></div><div class="trow"></div><div class="lbl">User | Email | R&ocirc;le | Statut | Inscrit le | Actions (suspendre/supprimer)</div></div>
+            <div class="zone center"><span class="ztag">Pagination</span><div class="row"><div class="pill"></div><div class="pill"></div><div class="pill"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="zone"><span class="ztag">Header + burger</span><div class="nav"><div class="burger"></div><div class="logo"></div></div></div>
+        <div class="zone"><span class="ztag">Recherche</span><div class="search"></div></div>
+        <div class="zone"><span class="ztag">Users (cartes)</span><div class="card cardbody" style="margin-bottom:6px"><div class="row" style="align-items:center"><div class="avatar"></div><div class="col"><div class="line w70"></div><div class="line w50"></div></div></div><div class="row"><div class="btn sm gho"></div><div class="btn sm"></div></div></div><div class="card cardbody"><div class="row" style="align-items:center"><div class="avatar"></div><div class="col"><div class="line w70"></div></div></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COURS -->
+<div class="page-block">
+  <div class="caption">3. Cours <span>&mdash; onglets de statut + tableau</span></div>
+  <div class="route">GET /admin/courses</div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="browserbar"><i></i><i></i><i></i></div>
+        <div style="display:flex">
+          <div class="sidebar"><div class="sectlabel" style="width:70%"></div><div class="navitem"></div><div class="navitem"></div><div class="navitem active"></div><div class="navitem"></div></div>
+          <div style="flex:1">
+            <div class="zone"><span class="ztag">Header</span><div class="row"><div class="h1" style="width:35%"></div><div class="spacer"></div><div class="btn"></div></div></div>
+            <div class="zone"><span class="ztag">Filtres par statut (onglets)</span><div class="tabs"><div class="tab active"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div></div><div class="lbl">Tous | En attente | Publi&eacute;s | Brouillons | Refus&eacute;s</div></div>
+            <div class="zone"><span class="ztag">Tableau des cours</span><div class="thead"></div><div class="trow"></div><div class="trow"></div><div class="trow"></div><div class="lbl">Cours | Formateur | Cat&eacute;gorie | &Eacute;tudiants | Statut | Actions (voir/&eacute;diter/approuver/supprimer)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="zone"><span class="ztag">Header + burger</span><div class="nav"><div class="burger"></div><div class="logo"></div><div class="spacer"></div><div class="btn sm"></div></div></div>
+        <div class="zone"><span class="ztag">Onglets (scroll horiz.)</span><div class="tabs"><div class="tab active"></div><div class="tab"></div><div class="tab"></div></div></div>
+        <div class="zone"><span class="ztag">Cours (cartes)</span><div class="card cardbody" style="margin-bottom:6px"><div class="line w80 dark"></div><div class="row"><div class="pill"></div><div class="btn sm"></div></div></div><div class="card cardbody"><div class="line w80 dark"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CREATION / EDITION COURS -->
+<div class="page-block">
+  <div class="caption">4 &middot; 5. Cr&eacute;ation &amp; &Eacute;dition d'un cours (admin) <span>&mdash; formulaire + curriculum &amp; m&eacute;dias</span></div>
+  <div class="route">GET /admin/courses/create &middot; /admin/courses/{id}/edit</div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop &mdash; &Eacute;dition (le + complet)</div>
+      <div class="frame desk"><div class="browserbar"><i></i><i></i><i></i></div>
+        <div style="display:flex">
+          <div class="sidebar"><span style="font-size:8px;color:#94a3b8">&larr; retour</span><div class="navitem" style="margin-top:8px"></div></div>
+          <div style="flex:1">
+            <div class="zone"><span class="ztag">Header</span><div class="row"><div class="h1" style="width:45%"></div><div class="spacer"></div><div class="btn" style="background:#dc2626"></div></div><div class="lbl">supprimer le cours</div></div>
+            <div class="zone"><span class="ztag">Carte &laquo; Infos g&eacute;n&eacute;rales &raquo;</span><div class="field"></div><div class="grid2"><div class="field"></div><div class="field"></div></div><div class="grid2"><div class="field"></div><div class="field"></div></div><div class="field ta"></div><div class="row"><div class="thumb" style="width:50px"></div><div class="field" style="flex:1"></div></div><div class="row" style="justify-content:flex-end"><div class="btn"></div></div><div class="lbl">titre / formateur / cat&eacute;gorie / niveau / statut / prix / dur&eacute;e / miniature / vid&eacute;o aper&ccedil;u / en vedette</div></div>
+            <div class="zone"><span class="ztag">Carte &laquo; Curriculum &amp; m&eacute;dias &raquo;</span>
+              <div class="row" style="margin-bottom:6px"><div class="line w40 dark" style="align-self:center"></div><div class="spacer"></div><div class="btn sm"></div></div>
+              <div class="trow"></div>
+              <div style="padding-left:14px"><div class="card cardbody" style="background:#eef2f7;margin-bottom:5px"><div class="line w60"></div><div class="field" style="margin:4px 0"></div><div class="row"><div class="btn sm gho"></div><div class="pill"></div></div><div class="lbl">le&ccedil;on : texte + vid&eacute;o (URL/upload) + documents</div></div></div>
+              <div class="trow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="zone"><span class="ztag">Header + burger</span><div class="nav"><div class="burger"></div><div class="logo"></div></div></div>
+        <div class="zone"><span class="ztag">Infos</span><div class="field"></div><div class="field"></div><div class="field ta"></div><div class="btn" style="width:100%"></div></div>
+        <div class="zone"><span class="ztag">Curriculum &amp; m&eacute;dias</span><div class="trow"></div><div style="padding-left:8px"><div class="card cardbody" style="background:#eef2f7"><div class="field" style="margin-bottom:4px"></div><div class="btn sm gho"></div></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="page-block">
+  <div class="caption">6. Cat&eacute;gories <span>&mdash; formulaire d'ajout + grille</span></div>
+  <div class="route">GET /admin/categories</div>
+  <div class="devices">
+    <div><div class="devlabel">Desktop</div>
+      <div class="frame desk"><div class="browserbar"><i></i><i></i><i></i></div>
+        <div style="display:flex">
+          <div class="sidebar"><div class="sectlabel" style="width:70%"></div><div class="navitem"></div><div class="navitem"></div><div class="navitem"></div><div class="navitem active"></div></div>
+          <div style="flex:1">
+            <div class="zone"><span class="ztag">Header</span><div class="h1" style="width:35%"></div></div>
+            <div class="row" style="gap:0">
+              <div class="zone" style="flex:0 0 38%"><span class="ztag">Ajouter une cat&eacute;gorie</span><div class="flabel"></div><div class="field"></div><div class="flabel"></div><div class="field ta"></div><div class="grid2"><div class="field"></div><div class="field"></div></div><div class="btn" style="width:100%"></div></div>
+              <div class="zone" style="flex:1"><span class="ztag">Grille des cat&eacute;gories</span><div class="grid3"><div class="card cardbody center"><div class="avatar"></div><div class="line w70" style="margin-top:4px"></div></div><div class="card cardbody center"><div class="avatar"></div><div class="line w70" style="margin-top:4px"></div></div><div class="card cardbody center"><div class="avatar"></div><div class="line w70" style="margin-top:4px"></div></div><div class="card cardbody center"><div class="avatar"></div><div class="line w70" style="margin-top:4px"></div></div><div class="card cardbody center"><div class="avatar"></div><div class="line w70" style="margin-top:4px"></div></div><div class="card cardbody center"><div class="avatar"></div><div class="line w70" style="margin-top:4px"></div></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div><div class="devlabel">Mobile</div>
+      <div class="frame mob"><div class="notch"></div>
+        <div class="zone"><span class="ztag">Header + burger</span><div class="nav"><div class="burger"></div><div class="logo"></div></div></div>
+        <div class="zone"><span class="ztag">Ajouter</span><div class="field"></div><div class="field ta"></div><div class="btn" style="width:100%"></div></div>
+        <div class="zone"><span class="ztag">Grille (2 col)</span><div class="grid2"><div class="card cardbody center"><div class="avatar"></div></div><div class="card cardbody center"><div class="avatar"></div></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

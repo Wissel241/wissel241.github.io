@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPlatform — Maquettes Haute Fidélité</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ========= SHELL ========= */
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#0f172a;color:#e2e8f0;padding:40px 30px;}
+h1.doc-title{font-size:28px;font-weight:800;color:#f1f5f9;margin-bottom:6px;}
+.doc-sub{font-size:14px;color:#94a3b8;margin-bottom:40px;}
+
+/* TOC */
+.toc{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:20px 24px;margin-bottom:40px;max-width:700px;}
+.toc h2{font-size:13px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;}
+.toc a{display:block;font-size:13px;color:#93c5fd;text-decoration:none;padding:3px 0;}
+.toc a:hover{color:#bfdbfe;}
+
+/* Page section */
+.page-section{margin-bottom:60px;}
+.section-title{font-size:13px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;}
+.section-name{font-size:22px;font-weight:800;color:#f1f5f9;margin-bottom:4px;}
+.section-route{font-size:12px;color:#475569;font-family:monospace;margin-bottom:20px;}
+
+/* Devices row */
+.devices{display:flex;gap:30px;align-items:flex-start;flex-wrap:wrap;}
+.device-wrap{}
+.device-label{font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+
+/* Desktop frame */
+.frame-desk{width:900px;border:2px solid #334155;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.browser-bar{height:32px;background:#334155;display:flex;align-items:center;padding:0 12px;gap:8px;}
+.browser-bar i{width:10px;height:10px;border-radius:50%;display:inline-block;}
+.browser-bar i:nth-child(1){background:#ef4444;}
+.browser-bar i:nth-child(2){background:#f59e0b;}
+.browser-bar i:nth-child(3){background:#22c55e;}
+.browser-url{flex:1;height:18px;background:#475569;border-radius:9px;margin-left:10px;display:flex;align-items:center;padding:0 10px;}
+.browser-url span{font-size:9.5px;color:#94a3b8;font-family:monospace;}
+
+/* Mobile frame */
+.frame-mob{width:320px;border:8px solid #334155;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.mob-notch{height:22px;background:#334155;display:flex;justify-content:center;align-items:center;}
+.mob-notch::after{content:"";width:70px;height:8px;border-radius:5px;background:#1e293b;}
+
+/* ========= SITE DESIGN TOKENS ========= */
+:root{
+  --p:#2563eb;--pd:#1d4ed8;--pl:#dbeafe;
+  --s:#7c3aed;--sl:#ede9fe;
+  --g:#10b981;--w:#f59e0b;--r:#ef4444;
+  --t:#1e293b;--tm:#64748b;--bdr:#e2e8f0;
+  --bg:#ffffff;--bga:#f8fafc;
+  --sh:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06);
+  --sh2:0 8px 32px rgba(0,0,0,.1);
+  --rad:12px;--rad2:8px;
+}
+
+/* ========= NAVBAR ========= */
+.ep-nav{
+  display:flex;align-items:center;gap:20px;
+  padding:0 24px;height:64px;border-bottom:1px solid var(--bdr);
+  background:#fff;position:relative;
+}
+.ep-nav .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--t);}
+.ep-nav .logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--p),var(--s));display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;}
+.ep-nav .nav-links{display:flex;gap:4px;flex:1;margin-left:8px;}
+.ep-nav .nav-link{font-size:13px;color:var(--tm);padding:6px 12px;border-radius:8px;font-weight:500;}
+.ep-nav .nav-link.active{color:var(--p);background:var(--pl);font-weight:600;}
+.ep-nav .nav-actions{display:flex;align-items:center;gap:8px;margin-left:auto;}
+.ep-nav .btn{font-size:12px;padding:7px 16px;border-radius:8px;font-weight:600;display:inline-flex;align-items:center;gap:6px;}
+.ep-nav .btn-out{border:1.5px solid var(--bdr);color:var(--t);background:#fff;}
+.ep-nav .btn-pr{background:var(--p);color:#fff;}
+.ep-nav .search-bar{display:flex;align-items:center;gap:8px;background:var(--bga);border:1px solid var(--bdr);border-radius:10px;padding:6px 12px;width:240px;}
+.ep-nav .search-bar input{border:none;background:transparent;font-size:12px;color:var(--t);width:100%;outline:none;}
+.ep-nav .search-bar i{color:var(--tm);font-size:12px;}
+
+/* Mobile nav */
+.mob-nav{display:flex;align-items:center;padding:0 14px;height:52px;border-bottom:1px solid var(--bdr);background:#fff;gap:10px;}
+.mob-nav .logo{font-weight:800;font-size:14px;color:var(--t);flex:1;}
+.mob-nav .logo-icon{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,var(--p),var(--s));display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;margin-right:5px;}
+.mob-nav .burger{width:28px;height:28px;border-radius:6px;border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;color:var(--tm);font-size:12px;}
+
+/* ========= HERO ========= */
+.ep-hero{
+  background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0f172a 100%);
+  padding:60px 40px;text-align:center;color:#fff;position:relative;overflow:hidden;
+}
+.ep-hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(37,99,235,.25),transparent);
+}
+.ep-hero .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(37,99,235,.2);border:1px solid rgba(37,99,235,.4);color:#93c5fd;border-radius:20px;padding:4px 14px;font-size:11px;font-weight:600;margin-bottom:16px;}
+.ep-hero h1{font-size:32px;font-weight:800;line-height:1.15;margin-bottom:12px;position:relative;}
+.ep-hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.ep-hero p{font-size:14px;color:#94a3b8;margin-bottom:24px;max-width:500px;margin-left:auto;margin-right:auto;position:relative;}
+.ep-hero .hero-btns{display:flex;gap:12px;justify-content:center;margin-bottom:32px;position:relative;}
+.ep-hero .btn-pr{background:var(--p);color:#fff;padding:11px 24px;border-radius:10px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px;}
+.ep-hero .btn-out{border:1.5px solid rgba(255,255,255,.25);color:#fff;padding:11px 22px;border-radius:10px;font-size:13px;font-weight:600;background:rgba(255,255,255,.06);}
+.ep-hero .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:560px;margin:0 auto;position:relative;}
+.ep-hero .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 10px;}
+.ep-hero .stat .n{font-size:22px;font-weight:800;color:#f1f5f9;}
+.ep-hero .stat .l{font-size:10px;color:#94a3b8;margin-top:2px;}
+
+/* Mobile hero */
+.ep-hero.mob{padding:32px 16px;}
+.ep-hero.mob h1{font-size:20px;}
+.ep-hero.mob .stats{grid-template-columns:repeat(2,1fr);}
+
+/* ========= SECTIONS ========= */
+.ep-sec{padding:40px 24px;background:#fff;}
+.ep-sec.alt{background:var(--bga);}
+.ep-sec.mob{padding:20px 12px;}
+.sec-head{text-align:center;margin-bottom:28px;}
+.sec-tag{display:inline-block;background:var(--pl);color:var(--p);font-size:10.5px;font-weight:700;padding:3px 12px;border-radius:20px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.4px;}
+.sec-head h2{font-size:22px;font-weight:800;color:var(--t);margin-bottom:6px;}
+.sec-head p{font-size:13px;color:var(--tm);}
+
+/* ========= CATEGORY CARDS ========= */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+
+.cat-card{border:1px solid var(--bdr);border-radius:var(--rad);padding:18px;text-align:center;background:#fff;transition:.2s;}
+.cat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:18px;}
+.cat-name{font-weight:700;font-size:13px;color:var(--t);margin-bottom:3px;}
+.cat-count{font-size:11px;color:var(--tm);}
+
+/* ========= COURSE CARDS ========= */
+.course-card{border:1px solid var(--bdr);border-radius:var(--rad);overflow:hidden;background:#fff;}
+.course-thumb{height:130px;background:var(--bga);position:relative;overflow:hidden;}
+.course-thumb img{width:100%;height:100%;object-fit:cover;}
+.course-thumb-ph{width:100%;height:100%;background:linear-gradient(135deg,#dbeafe,#ede9fe);display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:10px;}
+.course-level{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;}
+.course-body{padding:12px;}
+.course-cat{font-size:10.5px;font-weight:700;color:var(--p);margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px;}
+.course-title{font-size:13px;font-weight:700;color:var(--t);line-height:1.4;margin-bottom:4px;}
+.course-teacher{font-size:11px;color:var(--tm);margin-bottom:8px;}
+.course-meta{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--tm);}
+.course-rating{color:var(--w);font-weight:600;}
+.course-price{margin-left:auto;font-weight:800;font-size:14px;color:var(--t);}
+.course-price.free{color:var(--g);}
+
+/* ========= CTA ========= */
+.ep-cta{background:linear-gradient(135deg,var(--p),var(--s));padding:48px 40px;text-align:center;color:#fff;}
+.ep-cta h2{font-size:24px;font-weight:800;margin-bottom:8px;}
+.ep-cta p{font-size:13px;color:rgba(255,255,255,.75);margin-bottom:20px;}
+.ep-cta .btn{background:#fff;color:var(--p);padding:10px 28px;border-radius:10px;font-size:13px;font-weight:700;}
+
+/* ========= FOOTER ========= */
+.ep-footer{background:#0f172a;color:#94a3b8;padding:32px 40px;}
+.ep-footer .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;margin-bottom:24px;}
+.ep-footer .brand{font-weight:800;font-size:15px;color:#f1f5f9;margin-bottom:6px;}
+.ep-footer .brand-sub{font-size:12px;}
+.ep-footer .ft-title{font-size:11px;font-weight:700;color:#f1f5f9;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+.ep-footer .ft-link{font-size:12px;color:#64748b;display:block;margin-bottom:5px;}
+.ep-footer .ft-copy{font-size:11px;text-align:center;border-top:1px solid #1e293b;padding-top:16px;}
+
+/* ========= AUTH ========= */
+.auth-wrap{background:var(--bga);padding:48px 24px;display:flex;justify-content:center;}
+.auth-card{background:#fff;border:1px solid var(--bdr);border-radius:16px;padding:32px;width:400px;box-shadow:var(--sh2);}
+.auth-card.mob{width:100%;}
+.auth-logo{text-align:center;margin-bottom:24px;}
+.auth-logo .logo-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--p),var(--s));display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;margin:0 auto 10px;}
+.auth-title{font-size:20px;font-weight:800;color:var(--t);text-align:center;margin-bottom:4px;}
+.auth-sub{font-size:12px;color:var(--tm);text-align:center;margin-bottom:24px;}
+.form-group{margin-bottom:14px;}
+.form-label{font-size:12px;font-weight:600;color:var(--t);margin-bottom:5px;display:block;}
+.form-input{width:100%;height:40px;border:1.5px solid var(--bdr);border-radius:8px;padding:0 12px;font-size:13px;color:var(--t);font-family:inherit;}
+.form-input:focus{outline:none;border-color:var(--p);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.btn-full{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:10px;font-size:13px;font-weight:700;border:none;cursor:pointer;margin-top:6px;}
+.btn-pr-full{background:var(--p);color:#fff;}
+.auth-divider{text-align:center;font-size:11px;color:var(--tm);margin:14px 0;position:relative;}
+.auth-divider::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:var(--bdr);}
+.auth-divider span{background:#fff;padding:0 10px;position:relative;}
+.auth-footer{text-align:center;font-size:12px;color:var(--tm);margin-top:16px;}
+.auth-footer a{color:var(--p);font-weight:600;}
+
+/* ========= DASHBOARD LAYOUT ========= */
+.dash-layout{display:flex;min-height:500px;}
+.sidebar{width:200px;flex-shrink:0;background:var(--bga);border-right:1px solid var(--bdr);padding:16px 12px;}
+.sidebar-user{display:flex;align-items:center;gap:10px;padding:0 4px 16px;border-bottom:1px solid var(--bdr);margin-bottom:14px;}
+.avatar-init{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--p),var(--s));display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0;}
+.sidebar-username{font-size:12px;font-weight:700;color:var(--t);}
+.sidebar-role{font-size:10px;color:var(--tm);}
+.sidebar-section{margin-bottom:16px;}
+.sidebar-label{font-size:9.5px;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.5px;padding:0 8px;margin-bottom:4px;}
+.sidebar-link{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tm);padding:7px 8px;border-radius:8px;font-weight:500;margin-bottom:2px;}
+.sidebar-link.active{background:var(--pl);color:var(--p);font-weight:700;}
+.sidebar-link i{font-size:11px;width:14px;text-align:center;}
+
+.dash-content{flex:1;padding:24px;overflow:hidden;}
+.dash-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;}
+.dash-title{font-size:18px;font-weight:800;color:var(--t);}
+.dash-subtitle{font-size:12px;color:var(--tm);margin-top:3px;}
+
+/* Stat cards */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.stat-card{background:#fff;border:1px solid var(--bdr);border-radius:var(--rad);padding:14px;box-shadow:var(--sh);}
+.stat-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:8px;}
+.stat-num{font-size:22px;font-weight:800;color:var(--t);}
+.stat-lbl{font-size:11px;color:var(--tm);margin-top:2px;}
+
+/* Progress list */
+.course-progress-card{border:1px solid var(--bdr);border-radius:var(--rad);padding:14px;background:#fff;box-shadow:var(--sh);margin-bottom:10px;display:flex;gap:12px;align-items:center;}
+.cp-thumb{width:56px;height:42px;border-radius:8px;background:linear-gradient(135deg,#dbeafe,#ede9fe);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.cp-info{flex:1;}
+.cp-title{font-size:12px;font-weight:700;color:var(--t);margin-bottom:3px;}
+.cp-teacher{font-size:10.5px;color:var(--tm);margin-bottom:6px;}
+.prog-bar{height:5px;background:var(--bga);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--p);border-radius:3px;}
+.cp-pct{font-size:10px;color:var(--tm);margin-top:3px;}
+.cp-btn{font-size:11px;font-weight:600;color:var(--p);background:var(--pl);border:none;border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap;}
+
+/* Section header row */
+.row-sb{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.row-sb h3{font-size:15px;font-weight:700;color:var(--t);}
+.see-all{font-size:12px;color:var(--p);font-weight:600;}
+
+/* ========= TABLE ========= */
+.ep-table{width:100%;border-collapse:collapse;font-size:12px;}
+.ep-table th{text-align:left;font-size:10.5px;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.4px;padding:8px 10px;border-bottom:2px solid var(--bdr);}
+.ep-table td{padding:10px;border-bottom:1px solid #f1f5f9;color:var(--t);}
+.ep-table tr:last-child td{border-bottom:none;}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;}
+.badge-gr{background:#d1fae5;color:#065f46;}
+.badge-bl{background:var(--pl);color:#1e40af;}
+.badge-or{background:#fef3c7;color:#92400e;}
+.badge-pu{background:var(--sl);color:#5b21b6;}
+.badge-rd{background:#fee2e2;color:#991b1b;}
+
+/* Action btn small */
+.btn-sm{font-size:11px;font-weight:600;padding:5px 12px;border-radius:7px;border:none;cursor:pointer;}
+.btn-pr-sm{background:var(--p);color:#fff;}
+.btn-out-sm{background:#fff;color:var(--t);border:1.5px solid var(--bdr);}
+.btn-rd-sm{background:#fee2e2;color:var(--r);}
+
+/* ========= COURSE DETAIL ========= */
+.detail-header{background:linear-gradient(135deg,#0f172a,#1e3a5f);padding:40px 32px;color:#fff;}
+.detail-header h1{font-size:24px;font-weight:800;margin-bottom:10px;line-height:1.2;}
+.detail-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#94a3b8;margin-bottom:16px;}
+.detail-meta span{display:flex;align-items:center;gap:5px;}
+.detail-body{display:flex;gap:24px;padding:24px 32px;align-items:flex-start;}
+.detail-main{flex:1;min-width:0;}
+.detail-card{width:300px;flex-shrink:0;border:1px solid var(--bdr);border-radius:var(--rad);overflow:hidden;background:#fff;box-shadow:var(--sh2);}
+.detail-card-thumb{height:160px;background:linear-gradient(135deg,#dbeafe,#ede9fe);display:flex;align-items:center;justify-content:center;font-size:40px;}
+.detail-card-body{padding:16px;}
+.detail-price{font-size:26px;font-weight:800;color:var(--t);margin-bottom:12px;}
+.enroll-btn{width:100%;height:44px;border-radius:10px;background:var(--p);color:#fff;border:none;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;}
+.detail-perks{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--tm);}
+.detail-perks li{display:flex;align-items:center;gap:8px;}
+.detail-perks li i{color:var(--g);}
+.chapter-acc{border:1px solid var(--bdr);border-radius:10px;margin-bottom:8px;overflow:hidden;}
+.chapter-hd{padding:10px 14px;background:var(--bga);display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--t);}
+.chapter-lessons{padding:6px 14px;}
+.lesson-row{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:11.5px;color:var(--tm);border-bottom:1px solid #f8fafc;}
+.lesson-row:last-child{border:none;}
+.lesson-row i{font-size:10px;color:var(--p);}
+
+/* ========= LEARN PAGE ========= */
+.learn-layout{display:flex;min-height:480px;}
+.learn-sidebar{width:260px;flex-shrink:0;border-right:1px solid var(--bdr);overflow-y:auto;}
+.learn-header{padding:12px 14px;border-bottom:1px solid var(--bdr);}
+.learn-header h3{font-size:12px;font-weight:700;color:var(--t);}
+.learn-prog-mini{height:4px;background:var(--bga);border-radius:2px;margin-top:6px;}
+.learn-prog-fill{height:100%;background:var(--p);border-radius:2px;width:45%;}
+.learn-chapter{border-bottom:1px solid #f1f5f9;}
+.learn-chapter-hd{padding:8px 14px;font-size:11.5px;font-weight:700;color:var(--t);background:var(--bga);}
+.learn-lesson{display:flex;align-items:center;gap:8px;padding:7px 14px;font-size:11px;color:var(--tm);}
+.learn-lesson.active{color:var(--p);background:var(--pl);}
+.learn-lesson i{font-size:9px;}
+.learn-main{flex:1;display:flex;flex-direction:column;}
+.video-player{background:#0f172a;height:320px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#475569;}
+.video-player .play-btn{width:56px;height:56px;border-radius:50%;background:rgba(37,99,235,.8);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;margin-bottom:12px;}
+.video-player p{font-size:11px;}
+.learn-content{padding:20px 24px;}
+.learn-content h2{font-size:16px;font-weight:700;color:var(--t);margin-bottom:8px;}
+.learn-content p{font-size:12px;color:var(--tm);line-height:1.6;}
+.learn-nav-btns{display:flex;gap:10px;margin-top:16px;}
+
+/* ========= TEACHER DASHBOARD ========= */
+.teacher-course-row{border:1px solid var(--bdr);border-radius:10px;padding:12px 14px;background:#fff;margin-bottom:8px;display:flex;align-items:center;gap:12px;}
+.tcr-thumb{width:64px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--pl),var(--sl));flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.tcr-info{flex:1;}
+.tcr-title{font-size:13px;font-weight:700;color:var(--t);margin-bottom:3px;}
+.tcr-meta{font-size:11px;color:var(--tm);display:flex;gap:12px;}
+.tcr-actions{display:flex;gap:6px;}
+
+/* ========= QUIZ ========= */
+.quiz-wrap{padding:32px 24px;background:var(--bga);}
+.quiz-card{background:#fff;border:1px solid var(--bdr);border-radius:16px;padding:28px;max-width:600px;margin:0 auto;box-shadow:var(--sh);}
+.quiz-progress{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.quiz-q-num{font-size:12px;color:var(--tm);font-weight:600;}
+.quiz-prog-bar{flex:1;height:6px;background:var(--bga);border-radius:3px;margin:0 12px;overflow:hidden;}
+.quiz-prog-fill{height:100%;background:var(--p);border-radius:3px;width:60%;}
+.quiz-score{font-size:12px;color:var(--p);font-weight:700;}
+.quiz-question{font-size:15px;font-weight:700;color:var(--t);margin-bottom:20px;line-height:1.4;}
+.quiz-options{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+.quiz-opt{border:1.5px solid var(--bdr);border-radius:10px;padding:11px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--t);transition:.2s;}
+.quiz-opt.selected{border-color:var(--p);background:var(--pl);color:var(--p);}
+.quiz-opt.correct{border-color:var(--g);background:#d1fae5;color:#065f46;}
+.quiz-opt .opt-key{width:24px;height:24px;border-radius:6px;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;}
+
+/* ========= CERTIFICATES ========= */
+.cert-card{border:1px solid var(--bdr);border-radius:var(--rad);overflow:hidden;background:#fff;box-shadow:var(--sh);}
+.cert-banner{height:100px;background:linear-gradient(135deg,var(--p),var(--s));display:flex;align-items:center;justify-content:center;font-size:32px;color:rgba(255,255,255,.4);}
+.cert-body{padding:14px;}
+.cert-title{font-size:13px;font-weight:700;color:var(--t);margin-bottom:4px;}
+.cert-date{font-size:11px;color:var(--tm);margin-bottom:10px;}
+.cert-btn{width:100%;height:34px;border-radius:8px;border:1.5px solid var(--p);color:var(--p);background:#fff;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
+
+/* ========= ADMIN ========= */
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.adm-stat{background:#fff;border:1px solid var(--bdr);border-radius:var(--rad);padding:16px;display:flex;align-items:center;gap:14px;box-shadow:var(--sh);}
+.adm-stat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.adm-stat-num{font-size:22px;font-weight:800;color:var(--t);}
+.adm-stat-lbl{font-size:11px;color:var(--tm);}
+
+/* Print */
+@media print{
+  body{background:#fff;padding:10px;}
+  .toc,.section-title,.section-name,.section-route{page-break-after:avoid;}
+  .page-section{page-break-before:always;}
+  .page-section:first-child{page-break-before:auto;}
+  .devices{flex-wrap:nowrap;}
+}
+</style>
+</head>
+<body>
+
+<h1 class="doc-title">EduPlatform — Maquettes Haute Fidélité</h1>
+<div class="doc-sub">Maquettage complet · Charte réelle (couleurs, polices, icônes) · Desktop + Mobile · 8 écrans</div>
+
+<div class="toc">
+  <h2>Table des matières</h2>
+  <a href="#p1">1. Page d'accueil — GET /</a>
+  <a href="#p2">2. Catalogue des cours — GET /courses</a>
+  <a href="#p3">3. Détail d'un cours — GET /courses/{slug}</a>
+  <a href="#p4">4. Connexion — GET /auth/login</a>
+  <a href="#p5">5. Inscription — GET /auth/register</a>
+  <a href="#p6">6. Dashboard Étudiant — GET /student</a>
+  <a href="#p7">7. Dashboard Formateur — GET /teacher</a>
+  <a href="#p8">8. Dashboard Admin — GET /admin</a>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE 1 : ACCUEIL -->
+<!-- ============================================================ -->
+<div class="page-section" id="p1">
+  <div class="section-title">Page 1</div>
+  <div class="section-name">Accueil</div>
+  <div class="section-route">GET /</div>
+
+  <div class="devices">
+
+    <!-- Desktop -->
+    <div class="device-wrap">
+      <div class="device-label">Desktop — 1280px</div>
+      <div class="frame-desk">
+        <div class="browser-bar"><i></i><i></i><i></i><div class="browser-url"><span>http://localhost:8080/</span></div></div>
+
+        <!-- Nav -->
+        <nav class="ep-nav">
+          <div class="logo"><div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>Edu<strong>Platform</strong></div>
+          <div class="nav-links">
+            <a class="nav-link active">Accueil</a>
+            <a class="nav-link">Formations</a>
+          </div>
+          <div class="nav-actions">
+            <div class="search-bar"><i class="fas fa-search"></i><input placeholder="Rechercher un cours…" readonly></div>
+            <a class="btn btn-out">Connexion</a>
+            <a class="btn btn-pr">S'inscrire</a>
+          </div>
+        </nav>
+
+        <!-- Hero -->
+        <div class="ep-hero">
+          <div class="badge"><i class="fas fa-fire"></i> La plateforme N°1 en France</div>
+          <h1>Apprenez les compétences<br>de <span>demain</span></h1>
+          <p>Des formations structurées, des projets concrets et une communauté active pour booster votre carrière.</p>
+          <div class="hero-btns">
+            <div class="btn-pr"><i class="fas fa-play"></i> Voir les formations</div>
+            <div class="btn-out">S'inscrire gratuitement</div>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="n">12k+</div><div class="l">Étudiants actifs</div></div>
+            <div class="stat"><div class="n">350+</div><div class="l">Formations</div></div>
+            <div class="stat"><div class="n">80+</div><div class="l">Formateurs experts</div></div>
+            <div class="stat"><div class="n">4.8★</div><div class="l">Note moyenne</div></div>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="ep-sec alt">
+          <div class="sec-head">
+            <div class="sec-tag">Explorer</div>
+            <h2>Toutes les catégories</h2>
+            <p>Découvrez nos domaines de formation et trouvez votre prochaine compétence.</p>
+          </div>
+          <div class="grid4" style="max-width:860px;margin:0 auto;">
+            <div class="cat-card"><div class="cat-icon" style="background:#dbeafe;color:#2563eb"><i class="fas fa-code"></i></div><div class="cat-name">Dév. Web</div><div class="cat-count">42 formations</div></div>
+            <div class="cat-card"><div class="cat-icon" style="background:#ede9fe;color:#7c3aed"><i class="fab fa-php"></i></div><div class="cat-name">PHP</div><div class="cat-count">18 formations</div></div>
+            <div class="cat-card"><div class="cat-icon" style="background:#fef3c7;color:#d97706"><i class="fab fa-js"></i></div><div class="cat-name">JavaScript</div><div class="cat-count">26 formations</div></div>
+            <div class="cat-card"><div class="cat-icon" style="background:#d1fae5;color:#059669"><i class="fas fa-database"></i></div><div class="cat-name">Bases de données</div><div class="cat-count">14 formations</div></div>
+          </div>
+        </div>
+
+        <!-- Popular courses -->
+        <div class="ep-sec">
+          <div class="row-sb">
+            <div>
+              <div class="sec-tag" style="float:left;margin-right:10px;margin-top:2px">Coup de cœur</div>
+              <h2 style="font-size:20px;font-weight:800;color:var(--t);display:inline">Formations populaires</h2>
+            </div>
+            <a class="see-all">Voir tout →</a>
+          </div>
+          <div class="grid3" style="max-width:860px;">
+            <div class="course-card">
+              <div class="course-thumb"><div class="course-thumb-ph"><i class="fab fa-php" style="font-size:32px;color:#7c3aed;opacity:.3"></i></div><span class="course-level">Intermédiaire</span></div>
+              <div class="course-body">
+                <div class="course-cat">PHP</div>
+                <div class="course-title">Le guide complet de PHP 8</div>
+                <div class="course-teacher">par J. Martin</div>
+                <div class="course-meta"><span class="course-rating"><i class="fas fa-star"></i> 4.8</span><span><i class="fas fa-users"></i> 1.2k</span><span class="course-price">49 €</span></div>
+              </div>
+            </div>
+            <div class="course-card">
+              <div class="course-thumb"><div class="course-thumb-ph"><i class="fab fa-react" style="font-size:32px;color:#06b6d4;opacity:.3"></i></div><span class="course-level">Avancé</span></div>
+              <div class="course-body">
+                <div class="course-cat" style="color:#06b6d4">React</div>
+                <div class="course-title">React de zéro à expert</div>
+                <div class="course-teacher">par S. Dubois</div>
+                <div class="course-meta"><span class="course-rating"><i class="fas fa-star"></i> 4.9</span><span><i class="fas fa-users"></i> 2.1k</span><span class="course-price">59 €</span></div>
+              </div>
+            </div>
+            <div class="course-card">
+              <div class="course-thumb"><div class="course-thumb-ph"><i class="fas fa-database" style="font-size:32px;color:#059669;opacity:.3"></i></div><span class="course-level">Débutant</span></div>
+              <div class="course-body">
+                <div class="course-cat" style="color:#059669">Bases de données</div>
+                <div class="course-title">MySQL & conception BDD</div>
+                <div class="course-teacher">par A. Bernard</div>
+                <div class="course-meta"><span class="course-rating"><i class="fas fa-star"></i> 4.7</span><span><i class="fas fa-users"></i> 856</span><span class="course-price free">Gratuit</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="ep-cta">
+          <h2>Prêt à commencer votre apprentissage ?</h2>
+          <p>Rejoignez plus de 12 000 étudiants et démarrez votre prochaine formation.</p>
+          <div class="btn">Créer un compte gratuit</div>
+        </div>
+
+        <!-- Footer -->
+        <div class="ep-footer">
+          <div class="footer-grid">
+            <div><div class="brand">EduPlatform</div><div class="brand-sub">Apprenez à votre rythme.</div></div>
+            <div><div class="ft-title">Formations</div><a class="ft-link">Tous les cours</a><a class="ft-link">Catégories</a></div>
+            <div><div class="ft-title">Plateforme</div><a class="ft-link">À propos</a><a class="ft-link">Connexion</a></div>
+          </div>
+          <div class="ft-copy">© 2026 EduPlatform — Mentions légales</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile -->
+    <div class="device-wrap">
+      <div class="device-label">Mobile — 375px</div>
+      <div class="frame-mob">
+        <div class="mob-notch"></div>
+        <nav class="mob-nav">
+          <div class="logo"><span class="logo-icon"><i class="fas fa-graduation-cap"></i></span> Edu<strong>Platform</strong></div>
+          <div class="burger"><i class="fas fa-bars"></i></div>
+        </nav>
+        <div class="ep-hero mob">
+          <div class="badge" style="font-size:9px"><i class="fas fa-fire"></i> N°1 en France</div>
+          <h1 style="font-size:18px">Apprenez les compétences de <span>demain</span></h1>
+          <p style="font-size:11px">Des formations par des experts.</p>
+          <div class="hero-btns" style="flex-direction:column;gap:8px">
+            <div class="btn-pr" style="justify-content:center"><i class="fas fa-play"></i> Voir les formations</div>
+            <div class="btn-out" style="justify-content:center">S'inscrire gratuitement</div>
+          </div>
+          <div class="stats" style="grid-template-columns:repeat(2,1fr);margin-top:16px">
+            <div class="stat"><div class="n">12k+</div><div class="l">Étudiants</div></div>
+            <div class="stat"><div class="n">350+</div><div class="l">Cours</div></div>
+          </div>
+        </div>
+        <div class="ep-sec alt mob">
+          <div class="sec-tag">Explorer</div>
+          <div class="grid2" style="margin-top:10px">
+            <div class="cat-card" style="padding:12px"><div class="cat-icon" style="background:#dbeafe;color:#2563eb;width:36px;height:36px;font-size:14px"><i class="fas fa-code"></i></div><div class="cat-name" style="font-size:12px">Dév. Web</div><div class="cat-count">42</div></div>
+            <div class="cat-card" style="padding:12px"><div class="cat-icon" style="background:#ede9fe;color:#7c3aed;width:36px;height:36px;font-size:14px"><i class="fab fa-php"></i></div><div class="cat-name" style="font-size:12px">PHP</div><div class="cat-count">18</div></div>
+            <div class="cat-card" style="padding:12px"><div class="cat-icon" style="background:#fef3c7;color:#d97706;width:36px;height:36px;font-size:14px"><i class="fab fa-js"></i></div><div class="cat-name" style="font-size:12px">JavaScript</div><div class="cat-count">26</div></div>
+            <div class="cat-card" style="padding:12px"><div class="cat-icon" style="background:#d1fae5;color:#059669;width:36px;height:36px;font-size:14px"><i class="fas fa-database"></i></div><div class="cat-name" style="font-size:12px">BDD</div><div class="cat-count">14</div></div>
+          </div>
+        </div>
+        <div class="ep-sec mob">
+          <div class="row-sb" style="margin-bottom:10px"><span style="font-size:13px;font-weight:700;color:var(--t)">Populaires</span><span class="see-all" style="font-size:11px">Voir tout →</span></div>
+          <div class="course-card" style="margin-bottom:8px">
+            <div class="course-thumb" style="height:90px"><div class="course-thumb-ph"><i class="fab fa-php" style="font-size:24px;color:#7c3aed;opacity:.3"></i></div><span class="course-level">Intermédiaire</span></div>
+            <div class="course-body" style="padding:10px"><div class="course-cat">PHP</div><div class="course-title">Le guide complet de PHP 8</div><div class="course-meta"><span class="course-rating"><i class="fas fa-star"></i> 4.8</span><span class="course-price">49 €</span></div></div>
+          </div>
+        </div>
+        <div class="ep-cta" style="padding:24px 16px">
+          <h2 style="font-size:16px">Prêt à commencer ?</h2>
+          <p style="font-size:11px;margin-bottom:14px">Rejoignez 12 000+ étudiants.</p>
+          <div class="btn" style="font-size:12px">Créer un compte gratuit</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE 2 : CATALOGUE -->
+<!-- ============================================================ -->
+<div class="page-section" id="p2">
+  <div class="section-title">Page 2</div>
+  <div class="section-name">Catalogue des cours</div>
+  <div class="section-route">GET /courses</div>
+
+  <div class="devices">
+    <div class="device-wrap">
+      <div class="device-label">Desktop</div>
+      <div class="frame-desk">
+        <div class="browser-bar"><i></i><i></i><i></i><div class="browser-url"><span>http://localhost:8080/courses</span></div></div>
+        <nav class="ep-nav">
+          <div class="logo"><div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>Edu<strong>Platform</strong></div>
+          <div class="nav-links"><a class="nav-link">Accueil</a><a class="nav-link active">Formations</a></div>
+          <div class="nav-actions"><div class="search-bar"><i class="fas fa-search"></i><input placeholder="Rechercher…" readonly></div><a class="btn btn-out">Connexion</a><a class="btn btn-pr">S'inscrire</a></div>
+        </nav>
+
+        <!-- Banner -->
+        <div class="ep-sec alt" style="padding:28px 40px">
+          <h2 style="font-size:22px;font-weight:800;color:var(--t)">Toutes les formations</h2>
+          <p style="font-size:13px;color:var(--tm);margin-top:4px">142 cours disponibles · Triés par popularité</p>
+        </div>
+
+        <!-- Filter + Grid -->
+        <div style="display:flex;background:#fff;min-height:400px">
+          <!-- Sidebar filter -->
+          <div style="width:220px;flex-shrink:0;border-right:1px solid var(--bdr);padding:20px 16px;background:var(--bga)">
+            <div style="font-size:13px;font-weight:700;color:var(--t);margin-bottom:14px">Filtres</div>
+            <div style="margin-bottom:14px">
+              <div style="font-size:11px;font-weight:600;color:var(--tm);margin-bottom:6px">Recherche</div>
+              <div class="form-input" style="height:34px;display:flex;align-items:center;font-size:11px;color:#94a3b8"><i class="fas fa-search" style="margin-right:6px"></i>mot-clé…</div>
+            </div>
+            <div style="margin-bottom:14px">
+              <div style="font-size:11px;font-weight:600;color:var(--tm);margin-bottom:6px">Catégorie</div>
+              <div class="form-input" style="height:34px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--t)">Toutes <i class="fas fa-chevron-down" style="font-size:9px;color:#94a3b8"></i></div>
+            </div>
+            <div style="margin-bottom:14px">
+              <div style="font-size:11px;font-weight:600;color:var(--tm);margin-bottom:6px">Niveau</div>
+              <div class="form-input" style="height:34px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--t)">Tous <i class="fas fa-chevron-down" style="font-size:9px;color:#94a3b8"></i></div>
+            </div>
+            <div style="margin-bottom:14px">
+              <div style="font-size:11px;font-weight:600;color:var(--tm);margin-bottom:6px">Prix</div>
+              <div class="form-input" style="height:34px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--t)">Tous <i class="fas fa-chevron-down" style="font-size:9px;color:#94a3b8"></i></div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <div class="btn-sm btn-pr-sm" style="flex:1;height:32px;display:flex;align-items:center;justify-content:center">Appliquer</div>
+              <div class="btn-sm btn-out-sm" style="flex:1;height:32px;display:flex;align-items:center;justify-content:center">Réinit.</div>
+            </div>
+          </div>
+          <!-- Course grid -->
+          <div style="flex:1;padding:20px">
+            <div class="grid3">
+              <div class="course-card"><div class="course-thumb"><div class="course-thumb-ph"><i class="fab fa-php" style="font-size:28px;color:#7c3aed;opacity:.3"></i></div><span class="course-level">Intermédiaire</span></div><div class="course-body"><div class="course-cat">PHP</div><div class="course-title">Le guide complet de PHP 8</div><div class="course-teacher">par J. Martin</div><div class="course-meta"><span class="course-rating"><i class="fas fa-star"></i> 4.8</span><span><i class="fas fa-users"></i> 1.2k</span><span class="course-price">49 €</span></div></div></div>
+              <div class="course-card"><div class="course-thumb"><div class="course-thumb-ph"><i class="fab fa-react" style="font-size:28px;color:#06b6d4;opacity:.3"></i></div><span class="course-level">Avancé</span></div><div class="course-body"><div class="course-cat" style="color:#06b6d4">React</div><div class="course-title">React de zéro à expert</div><div class="course-teacher">par S. Dubois</div><div class="course-meta"><span class="course-rating"><i class="fas fa-star"></i> 4.9</span><span><i class="fas fa-users"></i> 2.1k</span><span class="course-price">59 €</span></div></div></div>
+              <div class="course-card"><div class="course-thumb"><div class="course-thumb-ph"><i class="fas fa-database" style="font-size:28px;color:#059669;opacity:.3"></i></div><span class="course-level">Débutant</span></div><div class="course-body"><div class="course-cat" style="color:#059669">BDD</div><div class="course-title">MySQL & conception BDD</div><div class="course-teacher">par A. Bernard</div><div class="course-meta"><span class="course-rating"><i class="fas fa-star"></i> 4.7</span><span><i class="fas fa-users"></i> 856</span><span class="course-price free">Gratuit</span></div></div></div>
+              <div class="course-card"><div class="course-thumb"><div class="course-thumb-ph"><i class="fab fa-css3-alt" style="font-size:28px;color:#2563eb;opacity:.3"></i></div><span class="course-level">Débutant</span></div><div class="course-body"><div class="course-cat">CSS</div><div class="course-title">CSS moderne & animations</div><div class="course-teacher">par M. Petit</div><div class="course-meta"><span class="course-rating"><i class="fas fa-star"></i> 4.6</span><span><i class="fas fa-users"></i> 640</span><span class="course-price">39 €</span></div></div></div>
+              <div class="course-card"><div class="course-thumb"><div class="course-thumb-ph"><i class="fab fa-node-js" style="font-size:28px;color:#16a34a;opacity:.3"></i></div><span class="course-level">Intermédiaire</span></div><div class="course-body"><div class="course-cat" style="color:#16a34a">Node.js</div><div class="course-title">Node.js — API REST complète</div><div class="course-teacher">par L. Roy</div><div class="course-meta"><span class="course-rating"><i class="fas fa-star"></i> 4.8</span><span><i class="fas fa-users"></i> 1k</span><span class="course-price">45 €</span></div></div></div>
+              <div class="course-card"><div class="course-thumb"><div class="course-thumb-ph"><i class="fab fa-python" style="font-size:28px;color:#f59e0b;opacity:.3"></i></div><span class="course-level">Avancé</span></div><div class="course-body"><div class="course-cat" style="color:#f59e0b">Python</div><div class="course-title">Python & Machine Learning</div><div class="course-teacher">par K. Nguyen</div><div class="course-meta"><span class="course-rating"><i class="fas fa-star"></i> 4.9</span><span><i class="fas fa-users"></i> 1.8k</span><span class="course-price">69 €</span></div></div></div>
+            </div>
+            <!-- Pagination -->
+            <div style="display:flex;justify-content:center;gap:8px;margin-top:20px">
+              <div class="btn-sm btn-out-sm">‹</div>
+              <div class="btn-sm btn-pr-sm">1</div>
+              <div class="btn-sm btn-out-sm">2</div>
+              <div class="btn-sm btn-out-sm">3</div>
+              <div class="btn-sm btn-out-sm">›</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile -->
+    <div class="device-wrap">
+      <div class="device-label">Mobile</div>
+      <div class="frame-mob">
+        <div class="mob-notch"></div>
+        <nav class="mob-nav"><div class="logo"><span class="logo-icon"><i class="fas fa-graduation-cap"></i></span> Edu<strong>Platform</strong></div><div class="burger"><i class="fas fa-bars"></i></div></nav>
+        <div class="ep-sec alt mob">
+          <h3 style="font-size:15px;font-weight:800;color:var(--t);margin-bottom:4px">Formations</h3>
+          <p style="font-size:11px;color:var(--tm)">142 cours disponibles</p>
+        </div>
+        <div class="ep-sec mob" style="padding-top:10px;padding-bottom:10px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="form-input" style="height:32px;flex:1;font-size:11px;color:#94a3b8"><i class="fas fa-search" style="margin-right:6px"></i>Rechercher…</div>
+            <div class="btn-sm btn-out-sm" style="height:32px;display:flex;align-items:center;gap:4px"><i class="fas fa-sliders-h"></i> Filtres</div>
+          </div>
+        </div>
+        <div class="ep-sec mob">
+          <div class="course-card" style="margin-bottom:10px">
+            <div class="course-thumb" style="height:90px"><div class="course-thumb-ph"><i class="fab fa-php" style="font-size:24px;color:#7c3aed;opacity:.3"></i></div><span class="course-level">Intermédiaire</span></div>
+            <div class="course-body" style="padding:10px"><div class="course-cat">PHP</div><div class="course-title">Le guide complet de PHP 8</div><div class="course-meta"><span class="course-rating"><i class="fas fa-star"></i> 4.8</span><span class="course-price">49 €</span></div></div>
+          </div>
+          <div class="course-card">
+            <div class="course-thumb" style="height:90px"><div class="course-thumb-ph"><i class="fab fa-react" style="font-size:24px;color:#06b6d4;opacity:.3"></i></div><span class="course-level">Avancé</span></div>
+            <div class="course-body" style="padding:10px"><div class="course-cat" style="color:#06b6d4">React</div><div class="course-title">React de zéro à expert</div><div class="course-meta"><span class="course-rating"><i class="fas fa-star"></i> 4.9</span><span class="course-price">59 €</span></div></div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:6px;margin-top:14px">
+            <div class="btn-sm btn-pr-sm">1</div><div class="btn-sm btn-out-sm">2</div><div class="btn-sm btn-out-sm">3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE 3 : DÉTAIL COURS -->
+<!-- ============================================================ -->
+<div class="page-section" id="p3">
+  <div class="section-title">Page 3</div>
+  <div class="section-name">Détail d'un cours</div>
+  <div class="section-route">GET /courses/guide-complet-php-8</div>
+
+  <div class="devices">
+    <div class="device-wrap">
+      <div class="device-label">Desktop</div>
+      <div class="frame-desk">
+        <div class="browser-bar"><i></i><i></i><i></i><div class="browser-url"><span>http://localhost:8080/courses/guide-complet-php-8</span></div></div>
+        <nav class="ep-nav">
+          <div class="logo"><div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>Edu<strong>Platform</strong></div>
+          <div class="nav-links"><a class="nav-link">Accueil</a><a class="nav-link active">Formations</a></div>
+          <div class="nav-actions"><a class="btn btn-out">Connexion</a><a class="btn btn-pr">S'inscrire</a></div>
+        </nav>
+        <!-- Detail header dark -->
+        <div class="detail-header">
+          <div style="font-size:11px;font-weight:700;color:#818cf8;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px">PHP · Intermédiaire</div>
+          <h1>Le guide complet de PHP 8</h1>
+          <div class="detail-meta">
+            <span><i class="fas fa-star" style="color:#f59e0b"></i> 4.8 (248 avis)</span>
+            <span><i class="fas fa-layer-group"></i> 6 chapitres</span>
+            <span><i class="fas fa-play-circle"></i> 38 leçons</span>
+            <span><i class="fas fa-clock"></i> 12h de contenu</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="avatar-init" style="width:32px;height:32px;font-size:11px;border-radius:8px">JM</div>
+            <span style="font-size:12px;color:#94a3b8">par <strong style="color:#e2e8f0">Jean Martin</strong></span>
+          </div>
+        </div>
+        <div class="detail-body" style="background:var(--bga)">
+          <div class="detail-main">
+            <div style="background:#fff;border:1px solid var(--bdr);border-radius:var(--rad);padding:20px;margin-bottom:16px">
+              <h3 style="font-size:14px;font-weight:700;color:var(--t);margin-bottom:10px">Ce que vous apprendrez</h3>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:var(--tm)">
+                <div><i class="fas fa-check" style="color:var(--g);margin-right:6px"></i>Les fondamentaux de PHP 8</div>
+                <div><i class="fas fa-check" style="color:var(--g);margin-right:6px"></i>POO avancée & design patterns</div>
+                <div><i class="fas fa-check" style="color:var(--g);margin-right:6px"></i>Connexion MySQL avec PDO</div>
+                <div><i class="fas fa-check" style="color:var(--g);margin-right:6px"></i>Sécurité et bonnes pratiques</div>
+              </div>
+            </div>
+            <!-- Chapters -->
+            <h3 style="font-size:14px;font-weight:700;color:var(--t);margin-bottom:10px">Contenu du cours</h3>
+            <div class="chapter-acc"><div class="chapter-hd"><span><i class="fas fa-chevron-down" style="font-size:9px;margin-right:6px"></i>Chapitre 1 — Introduction à PHP</span><span style="font-size:11px;color:var(--tm)">6 leçons</span></div><div class="chapter-lessons"><div class="lesson-row"><i class="fas fa-play-circle"></i> Installation & environnement <span style="margin-left:auto;font-size:10px;color:#94a3b8">4:32</span></div><div class="lesson-row"><i class="fas fa-play-circle"></i> Syntaxe de base <span style="margin-left:auto;font-size:10px;color:#94a3b8">8:15</span></div><div class="lesson-row"><i class="fas fa-file-alt"></i> Variables & types de données <span style="margin-left:auto;font-size:10px;color:#94a3b8">6:20</span></div></div></div>
+            <div class="chapter-acc"><div class="chapter-hd"><span><i class="fas fa-chevron-right" style="font-size:9px;margin-right:6px"></i>Chapitre 2 — Programmation Orientée Objet</span><span style="font-size:11px;color:var(--tm)">8 leçons</span></div></div>
+            <div class="chapter-acc"><div class="chapter-hd"><span><i class="fas fa-chevron-right" style="font-size:9px;margin-right:6px"></i>Chapitre 3 — Bases de données</span><span style="font-size:11px;color:var(--tm)">7 leçons</span></div></div>
+          </div>
+          <!-- Enroll card -->
+          <div class="detail-card">
+            <div class="detail-card-thumb"><i class="fab fa-php" style="opacity:.4;color:#7c3aed"></i></div>
+            <div class="detail-card-body">
+              <div class="detail-price">49,00 €</div>
+              <button class="enroll-btn"><i class="fas fa-credit-card"></i> Payer & s'inscrire</button>
+              <div style="text-align:center;font-size:10px;color:var(--tm);margin-bottom:14px"><i class="fab fa-stripe"></i> Paiement sécurisé via Stripe</div>
+              <ul class="detail-perks">
+                <li><i class="fas fa-check"></i> Accès à vie</li>
+                <li><i class="fas fa-check"></i> Certificat de réussite</li>
+                <li><i class="fas fa-check"></i> 38 leçons · 12h</li>
+                <li><i class="fas fa-check"></i> Support formateur</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile -->
+    <div class="device-wrap">
+      <div class="device-label">Mobile</div>
+      <div class="frame-mob">
+        <div class="mob-notch"></div>
+        <nav class="mob-nav"><div class="logo"><span class="logo-icon"><i class="fas fa-graduation-cap"></i></span> Edu<strong>Platform</strong></div><div class="burger"><i class="fas fa-bars"></i></div></nav>
+        <div class="detail-header" style="padding:20px 14px">
+          <div style="font-size:10px;font-weight:700;color:#818cf8;margin-bottom:6px">PHP · Intermédiaire</div>
+          <h1 style="font-size:16px">Le guide complet de PHP 8</h1>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:#94a3b8;margin-top:8px">
+            <span><i class="fas fa-star" style="color:#f59e0b"></i> 4.8</span>
+            <span><i class="fas fa-play-circle"></i> 38 leçons</span>
+          </div>
+        </div>
+        <!-- Mobile enroll card -->
+        <div class="ep-sec mob">
+          <div class="detail-card" style="width:100%">
+            <div class="detail-card-thumb" style="height:100px"></div>
+            <div class="detail-card-body">
+              <div class="detail-price" style="font-size:20px">49,00 €</div>
+              <button class="enroll-btn" style="height:38px;font-size:12px"><i class="fas fa-credit-card"></i> Payer & s'inscrire</button>
+              <ul class="detail-perks" style="font-size:11px">
+                <li><i class="fas fa-check"></i> Accès à vie</li>
+                <li><i class="fas fa-check"></i> Certificat de réussite</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="ep-sec mob">
+          <h3 style="font-size:13px;font-weight:700;color:var(--t);margin-bottom:8px">Contenu du cours</h3>
+          <div class="chapter-acc"><div class="chapter-hd" style="font-size:11px">Chapitre 1 — Introduction<span style="font-size:10px;color:var(--tm)">6 leçons</span></div></div>
+          <div class="chapter-acc"><div class="chapter-hd" style="font-size:11px">Chapitre 2 — POO<span style="font-size:10px;color:var(--tm)">8 leçons</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE 4 : CONNEXION -->
+<!-- ============================================================ -->
+<div class="page-section" id="p4">
+  <div class="section-title">Page 4</div>
+  <div class="section-name">Connexion</div>
+  <div class="section-route">GET /auth/login</div>
+
+  <div class="devices">
+    <div class="device-wrap">
+      <div class="device-label">Desktop</div>
+      <div class="frame-desk">
+        <div class="browser-bar"><i></i><i></i><i></i><div class="browser-url"><span>http://localhost:8080/auth/login</span></div></div>
+        <nav class="ep-nav"><div class="logo"><div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>Edu<strong>Platform</strong></div><div class="nav-links"><a class="nav-link">Accueil</a><a class="nav-link">Formations</a></div><div class="nav-actions"><a class="btn btn-out">Connexion</a><a class="btn btn-pr">S'inscrire</a></div></nav>
+        <div class="auth-wrap" style="padding:60px 24px">
+          <div class="auth-card">
+            <div class="auth-logo"><div class="logo-icon"><i class="fas fa-graduation-cap"></i></div></div>
+            <div class="auth-title">Bon retour !</div>
+            <div class="auth-sub">Connectez-vous à votre compte EduPlatform</div>
+            <div class="form-group"><label class="form-label">Adresse e-mail</label><input class="form-input" type="email" placeholder="vous@exemple.com" readonly></div>
+            <div class="form-group"><label class="form-label">Mot de passe</label><input class="form-input" type="password" placeholder="••••••••" readonly></div>
+            <div style="display:flex;justify-content:flex-end;margin-bottom:14px"><a style="font-size:11px;color:var(--p);font-weight:600">Mot de passe oublié ?</a></div>
+            <button class="btn-full btn-pr-full"><i class="fas fa-sign-in-alt"></i> Se connecter</button>
+            <div class="auth-divider"><span>ou</span></div>
+            <div class="auth-footer">Pas encore de compte ? <a>S'inscrire gratuitement</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="device-wrap">
+      <div class="device-label">Mobile</div>
+      <div class="frame-mob">
+        <div class="mob-notch"></div>
+        <nav class="mob-nav"><div class="logo"><span class="logo-icon"><i class="fas fa-graduation-cap"></i></span> Edu<strong>Platform</strong></div></nav>
+        <div class="auth-wrap" style="padding:24px 14px">
+          <div class="auth-card mob">
+            <div class="auth-logo"><div class="logo-icon" style="width:38px;height:38px;font-size:16px"><i class="fas fa-graduation-cap"></i></div></div>
+            <div class="auth-title" style="font-size:17px">Bon retour !</div>
+            <div class="auth-sub" style="font-size:11px;margin-bottom:18px">Connectez-vous à votre compte</div>
+            <div class="form-group"><label class="form-label">E-mail</label><input class="form-input" placeholder="vous@exemple.com" readonly></div>
+            <div class="form-group"><label class="form-label">Mot de passe</label><input class="form-input" type="password" placeholder="••••••••" readonly></div>
+            <button class="btn-full btn-pr-full" style="font-size:12px"><i class="fas fa-sign-in-alt"></i> Se connecter</button>
+            <div class="auth-footer" style="margin-top:12px">Pas de compte ? <a>S'inscrire</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE 5 : INSCRIPTION -->
+<!-- ============================================================ -->
+<div class="page-section" id="p5">
+  <div class="section-title">Page 5</div>
+  <div class="section-name">Inscription</div>
+  <div class="section-route">GET /auth/register</div>
+
+  <div class="devices">
+    <div class="device-wrap">
+      <div class="device-label">Desktop</div>
+      <div class="frame-desk">
+        <div class="browser-bar"><i></i><i></i><i></i><div class="browser-url"><span>http://localhost:8080/auth/register</span></div></div>
+        <nav class="ep-nav"><div class="logo"><div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>Edu<strong>Platform</strong></div><div class="nav-links"><a class="nav-link">Accueil</a><a class="nav-link">Formations</a></div><div class="nav-actions"><a class="btn btn-out">Connexion</a><a class="btn btn-pr">S'inscrire</a></div></nav>
+        <div class="auth-wrap" style="padding:40px 24px">
+          <div class="auth-card" style="width:480px">
+            <div class="auth-logo"><div class="logo-icon"><i class="fas fa-graduation-cap"></i></div></div>
+            <div class="auth-title">Créer un compte</div>
+            <div class="auth-sub">Commencez à apprendre gratuitement dès aujourd'hui</div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Prénom</label><input class="form-input" placeholder="Jean" readonly></div>
+              <div class="form-group"><label class="form-label">Nom</label><input class="form-input" placeholder="Martin" readonly></div>
+            </div>
+            <div class="form-group"><label class="form-label">Adresse e-mail</label><input class="form-input" placeholder="vous@exemple.com" readonly></div>
+            <div class="form-group"><label class="form-label">Mot de passe</label><input class="form-input" type="password" placeholder="8 caractères minimum" readonly></div>
+            <div class="form-group"><label class="form-label">Rôle</label>
+              <div style="display:flex;gap:10px;margin-top:4px">
+                <div style="flex:1;border:2px solid var(--p);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--p);font-weight:600;background:var(--pl)">
+                  <i class="fas fa-user-graduate"></i> Étudiant
+                </div>
+                <div style="flex:1;border:1.5px solid var(--bdr);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tm);font-weight:600">
+                  <i class="fas fa-chalkboard-teacher"></i> Formateur
+                </div>
+              </div>
+            </div>
+            <button class="btn-full btn-pr-full"><i class="fas fa-user-plus"></i> Créer mon compte</button>
+            <div class="auth-footer">Déjà un compte ? <a>Se connecter</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="device-wrap">
+      <div class="device-label">Mobile</div>
+      <div class="frame-mob">
+        <div class="mob-notch"></div>
+        <nav class="mob-nav"><div class="logo"><span class="logo-icon"><i class="fas fa-graduation-cap"></i></span> Edu<strong>Platform</strong></div></nav>
+        <div class="auth-wrap" style="padding:20px 14px">
+          <div class="auth-card mob">
+            <div class="auth-title" style="font-size:16px">Créer un compte</div>
+            <div class="auth-sub" style="font-size:11px;margin-bottom:16px">Commencez gratuitement</div>
+            <div class="form-row" style="margin-bottom:0">
+              <div class="form-group"><label class="form-label">Prénom</label><input class="form-input" placeholder="Jean" readonly></div>
+              <div class="form-group"><label class="form-label">Nom</label><input class="form-input" placeholder="Martin" readonly></div>
+            </div>
+            <div class="form-group"><label class="form-label">E-mail</label><input class="form-input" placeholder="vous@exemple.com" readonly></div>
+            <div class="form-group"><label class="form-label">Mot de passe</label><input class="form-input" type="password" placeholder="••••••••" readonly></div>
+            <button class="btn-full btn-pr-full" style="font-size:12px"><i class="fas fa-user-plus"></i> Créer mon compte</button>
+            <div class="auth-footer" style="margin-top:10px;font-size:11px">Déjà un compte ? <a>Se connecter</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE 6 : DASHBOARD ÉTUDIANT -->
+<!-- ============================================================ -->
+<div class="page-section" id="p6">
+  <div class="section-title">Page 6</div>
+  <div class="section-name">Dashboard Étudiant</div>
+  <div class="section-route">GET /student</div>
+
+  <div class="devices">
+    <div class="device-wrap">
+      <div class="device-label">Desktop</div>
+      <div class="frame-desk">
+        <div class="browser-bar"><i></i><i></i><i></i><div class="browser-url"><span>http://localhost:8080/student</span></div></div>
+        <nav class="ep-nav"><div class="logo"><div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>Edu<strong>Platform</strong></div><div class="nav-links"><a class="nav-link">Accueil</a><a class="nav-link">Formations</a><a class="nav-link active">Mon Espace</a></div><div class="nav-actions"><div class="avatar-init" style="cursor:pointer">JS</div></div></nav>
+        <div class="dash-layout">
+          <aside class="sidebar">
+            <div class="sidebar-user"><div class="avatar-init">JS</div><div><div class="sidebar-username">Jean Student</div><div class="sidebar-role">Étudiant</div></div></div>
+            <div class="sidebar-section">
+              <div class="sidebar-label">Navigation</div>
+              <a class="sidebar-link active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+              <a class="sidebar-link"><i class="fas fa-book"></i> Mes cours</a>
+              <a class="sidebar-link"><i class="fas fa-search"></i> Catalogue</a>
+              <a class="sidebar-link"><i class="fas fa-certificate"></i> Certificats</a>
+            </div>
+            <div class="sidebar-section">
+              <div class="sidebar-label">Compte</div>
+              <a class="sidebar-link"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+            </div>
+          </aside>
+          <div class="dash-content">
+            <div class="dash-header">
+              <div><div class="dash-title">Bonjour, Jean 👋</div><div class="dash-subtitle">Continuez là où vous vous êtes arrêté.</div></div>
+              <div class="btn-sm btn-pr-sm" style="height:34px;display:flex;align-items:center;gap:6px"><i class="fas fa-plus"></i> Nouveau cours</div>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card"><div class="stat-icon" style="background:var(--pl);color:var(--p)"><i class="fas fa-book"></i></div><div class="stat-num">4</div><div class="stat-lbl">Cours inscrits</div></div>
+              <div class="stat-card"><div class="stat-icon" style="background:#d1fae5;color:var(--g)"><i class="fas fa-check-circle"></i></div><div class="stat-num">1</div><div class="stat-lbl">Cours terminés</div></div>
+              <div class="stat-card"><div class="stat-icon" style="background:var(--sl);color:var(--s)"><i class="fas fa-certificate"></i></div><div class="stat-num">1</div><div class="stat-lbl">Certificats</div></div>
+              <div class="stat-card"><div class="stat-icon" style="background:#fef3c7;color:#d97706"><i class="fas fa-question-circle"></i></div><div class="stat-num">7</div><div class="stat-lbl">Quiz passés</div></div>
+            </div>
+            <div class="row-sb"><h3>Mes cours en cours</h3><a class="see-all">Voir tout →</a></div>
+            <div class="course-progress-card"><div class="cp-thumb">🐘</div><div class="cp-info"><div class="cp-title">Le guide complet de PHP 8</div><div class="cp-teacher">par Jean Martin</div><div class="prog-bar"><div class="prog-fill" style="width:65%"></div></div><div class="cp-pct">65% terminé · Chapitre 4/6</div></div><button class="cp-btn">Continuer</button></div>
+            <div class="course-progress-card"><div class="cp-thumb">⚛️</div><div class="cp-info"><div class="cp-title">React de zéro à expert</div><div class="cp-teacher">par Sophie Dubois</div><div class="prog-bar"><div class="prog-fill" style="width:30%"></div></div><div class="cp-pct">30% terminé · Chapitre 2/7</div></div><button class="cp-btn">Continuer</button></div>
+            <div class="course-progress-card"><div class="cp-thumb">🗄️</div><div class="cp-info"><div class="cp-title">MySQL & conception BDD</div><div class="cp-teacher">par Alain Bernard</div><div class="prog-bar"><div class="prog-fill" style="width:100%;background:var(--g)"></div></div><div class="cp-pct" style="color:var(--g)">✓ Terminé</div></div><button class="cp-btn" style="background:#d1fae5;color:var(--g)">Revoir</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="device-wrap">
+      <div class="device-label">Mobile</div>
+      <div class="frame-mob">
+        <div class="mob-notch"></div>
+        <nav class="mob-nav"><div class="logo"><span class="logo-icon"><i class="fas fa-graduation-cap"></i></span> Mon Espace</div><div class="avatar-init" style="width:28px;height:28px;font-size:10px;border-radius:8px">JS</div></nav>
+        <div class="ep-sec mob" style="background:var(--bga)">
+          <div class="dash-title" style="font-size:15px">Bonjour, Jean 👋</div>
+          <div class="dash-subtitle" style="font-size:11px">Continuez votre apprentissage.</div>
+        </div>
+        <div class="ep-sec mob">
+          <div class="grid2" style="margin-bottom:14px">
+            <div class="stat-card" style="padding:10px"><div class="stat-icon" style="background:var(--pl);color:var(--p);width:28px;height:28px;font-size:11px;margin-bottom:5px"><i class="fas fa-book"></i></div><div class="stat-num" style="font-size:18px">4</div><div class="stat-lbl">Cours inscrits</div></div>
+            <div class="stat-card" style="padding:10px"><div class="stat-icon" style="background:#d1fae5;color:var(--g);width:28px;height:28px;font-size:11px;margin-bottom:5px"><i class="fas fa-check-circle"></i></div><div class="stat-num" style="font-size:18px">1</div><div class="stat-lbl">Terminés</div></div>
+          </div>
+          <div class="row-sb" style="margin-bottom:8px"><span style="font-size:12px;font-weight:700;color:var(--t)">En cours</span><span class="see-all" style="font-size:11px">Voir tout</span></div>
+          <div class="course-progress-card" style="padding:10px">
+            <div class="cp-thumb" style="width:40px;height:32px;font-size:14px">🐘</div>
+            <div class="cp-info"><div class="cp-title" style="font-size:11px">Le guide complet de PHP 8</div><div class="prog-bar"><div class="prog-fill" style="width:65%"></div></div><div class="cp-pct">65%</div></div>
+            <button class="cp-btn" style="font-size:10px;padding:5px 9px">Continuer</button>
+          </div>
+        </div>
+        <!-- Mobile sidebar as bottom nav -->
+        <div style="border-top:1px solid var(--bdr);padding:10px;display:flex;justify-content:space-around;background:#fff">
+          <div style="text-align:center;color:var(--p)"><i class="fas fa-tachometer-alt" style="font-size:16px;display:block;margin-bottom:2px"></i><span style="font-size:9px;font-weight:700">Dashboard</span></div>
+          <div style="text-align:center;color:var(--tm)"><i class="fas fa-book" style="font-size:16px;display:block;margin-bottom:2px"></i><span style="font-size:9px">Mes cours</span></div>
+          <div style="text-align:center;color:var(--tm)"><i class="fas fa-search" style="font-size:16px;display:block;margin-bottom:2px"></i><span style="font-size:9px">Catalogue</span></div>
+          <div style="text-align:center;color:var(--tm)"><i class="fas fa-certificate" style="font-size:16px;display:block;margin-bottom:2px"></i><span style="font-size:9px">Certificats</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE 7 : DASHBOARD FORMATEUR -->
+<!-- ============================================================ -->
+<div class="page-section" id="p7">
+  <div class="section-title">Page 7</div>
+  <div class="section-name">Dashboard Formateur</div>
+  <div class="section-route">GET /teacher</div>
+
+  <div class="devices">
+    <div class="device-wrap">
+      <div class="device-label">Desktop</div>
+      <div class="frame-desk">
+        <div class="browser-bar"><i></i><i></i><i></i><div class="browser-url"><span>http://localhost:8080/teacher</span></div></div>
+        <nav class="ep-nav"><div class="logo"><div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>Edu<strong>Platform</strong></div><div class="nav-links"><a class="nav-link">Accueil</a><a class="nav-link active">Espace Formateur</a></div><div class="nav-actions"><div class="avatar-init" style="cursor:pointer;background:linear-gradient(135deg,#7c3aed,#4f46e5)">JM</div></div></nav>
+        <div class="dash-layout">
+          <aside class="sidebar">
+            <div class="sidebar-user"><div class="avatar-init" style="background:linear-gradient(135deg,#7c3aed,#4f46e5)">JM</div><div><div class="sidebar-username">Jean Martin</div><div class="sidebar-role">Formateur</div></div></div>
+            <div class="sidebar-section">
+              <div class="sidebar-label">Navigation</div>
+              <a class="sidebar-link active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+              <a class="sidebar-link"><i class="fas fa-book"></i> Mes cours</a>
+              <a class="sidebar-link"><i class="fas fa-plus-circle"></i> Nouveau cours</a>
+              <a class="sidebar-link"><i class="fas fa-chart-bar"></i> Statistiques</a>
+            </div>
+            <div class="sidebar-section">
+              <div class="sidebar-label">Compte</div>
+              <a class="sidebar-link"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+            </div>
+          </aside>
+          <div class="dash-content">
+            <div class="dash-header">
+              <div><div class="dash-title">Espace Formateur</div><div class="dash-subtitle">Gérez vos cours et suivez vos étudiants.</div></div>
+              <div class="btn-sm btn-pr-sm" style="height:34px;display:flex;align-items:center;gap:6px"><i class="fas fa-plus"></i> Nouveau cours</div>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card"><div class="stat-icon" style="background:var(--pl);color:var(--p)"><i class="fas fa-book"></i></div><div class="stat-num">5</div><div class="stat-lbl">Cours publiés</div></div>
+              <div class="stat-card"><div class="stat-icon" style="background:#d1fae5;color:var(--g)"><i class="fas fa-users"></i></div><div class="stat-num">284</div><div class="stat-lbl">Étudiants inscrits</div></div>
+              <div class="stat-card"><div class="stat-icon" style="background:#fef3c7;color:#d97706"><i class="fas fa-euro-sign"></i></div><div class="stat-num">1 240 €</div><div class="stat-lbl">Revenus du mois</div></div>
+              <div class="stat-card"><div class="stat-icon" style="background:var(--sl);color:var(--s)"><i class="fas fa-star"></i></div><div class="stat-num">4.8</div><div class="stat-lbl">Note moyenne</div></div>
+            </div>
+            <div class="row-sb"><h3>Mes cours</h3><a class="see-all">Gérer tout →</a></div>
+            <div class="teacher-course-row">
+              <div class="tcr-thumb">🐘</div>
+              <div class="tcr-info"><div class="tcr-title">Le guide complet de PHP 8</div><div class="tcr-meta"><span><i class="fas fa-users"></i> 124 étudiants</span><span><i class="fas fa-star"></i> 4.8</span><span><i class="fas fa-euro-sign"></i> 49 €</span></div></div>
+              <span class="badge badge-gr">Publié</span>
+              <div class="tcr-actions"><div class="btn-sm btn-out-sm"><i class="fas fa-edit"></i> Modifier</div></div>
+            </div>
+            <div class="teacher-course-row">
+              <div class="tcr-thumb">⚛️</div>
+              <div class="tcr-info"><div class="tcr-title">React avancé — hooks & performance</div><div class="tcr-meta"><span><i class="fas fa-users"></i> 86 étudiants</span><span><i class="fas fa-star"></i> 4.7</span><span><i class="fas fa-euro-sign"></i> 55 €</span></div></div>
+              <span class="badge badge-gr">Publié</span>
+              <div class="tcr-actions"><div class="btn-sm btn-out-sm"><i class="fas fa-edit"></i> Modifier</div></div>
+            </div>
+            <div class="teacher-course-row">
+              <div class="tcr-thumb">🛡️</div>
+              <div class="tcr-info"><div class="tcr-title">Sécurité web — OWASP Top 10</div><div class="tcr-meta"><span><i class="fas fa-users"></i> 0 étudiants</span><span><i class="fas fa-signal"></i> Avancé</span></div></div>
+              <span class="badge badge-or">Brouillon</span>
+              <div class="tcr-actions"><div class="btn-sm btn-out-sm"><i class="fas fa-edit"></i> Modifier</div><div class="btn-sm btn-pr-sm"><i class="fas fa-upload"></i> Publier</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="device-wrap">
+      <div class="device-label">Mobile</div>
+      <div class="frame-mob">
+        <div class="mob-notch"></div>
+        <nav class="mob-nav"><div class="logo"><span class="logo-icon"><i class="fas fa-graduation-cap"></i></span> Formateur</div><div class="avatar-init" style="width:28px;height:28px;font-size:10px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#4f46e5)">JM</div></nav>
+        <div class="ep-sec mob" style="background:var(--bga)">
+          <div class="dash-title" style="font-size:15px">Espace Formateur</div>
+        </div>
+        <div class="ep-sec mob">
+          <div class="grid2" style="margin-bottom:14px">
+            <div class="stat-card" style="padding:10px"><div class="stat-icon" style="background:var(--pl);color:var(--p);width:28px;height:28px;font-size:11px;margin-bottom:5px"><i class="fas fa-book"></i></div><div class="stat-num" style="font-size:18px">5</div><div class="stat-lbl">Cours</div></div>
+            <div class="stat-card" style="padding:10px"><div class="stat-icon" style="background:#d1fae5;color:var(--g);width:28px;height:28px;font-size:11px;margin-bottom:5px"><i class="fas fa-users"></i></div><div class="stat-num" style="font-size:18px">284</div><div class="stat-lbl">Étudiants</div></div>
+          </div>
+          <div class="teacher-course-row" style="padding:10px;flex-wrap:wrap;gap:8px">
+            <div class="tcr-thumb" style="width:48px;height:38px;font-size:16px">🐘</div>
+            <div class="tcr-info"><div class="tcr-title" style="font-size:11px">Le guide complet de PHP 8</div><div class="tcr-meta" style="font-size:10px"><span><i class="fas fa-users"></i> 124</span><span><i class="fas fa-star"></i> 4.8</span></div></div>
+            <span class="badge badge-gr" style="font-size:9px">Publié</span>
+          </div>
+        </div>
+        <div style="padding:10px;border-top:1px solid var(--bdr)">
+          <div class="btn-sm btn-pr-sm" style="width:100%;height:36px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px"><i class="fas fa-plus"></i> Nouveau cours</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE 8 : DASHBOARD ADMIN -->
+<!-- ============================================================ -->
+<div class="page-section" id="p8">
+  <div class="section-title">Page 8</div>
+  <div class="section-name">Dashboard Admin</div>
+  <div class="section-route">GET /admin</div>
+
+  <div class="devices">
+    <div class="device-wrap">
+      <div class="device-label">Desktop</div>
+      <div class="frame-desk">
+        <div class="browser-bar"><i></i><i></i><i></i><div class="browser-url"><span>http://localhost:8080/admin</span></div></div>
+        <nav class="ep-nav"><div class="logo"><div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>Edu<strong>Platform</strong></div><div class="nav-links"><a class="nav-link">Accueil</a><a class="nav-link active">Admin</a></div><div class="nav-actions"><span class="badge badge-rd" style="padding:4px 10px">Admin</span><div class="avatar-init" style="cursor:pointer;background:linear-gradient(135deg,#dc2626,#ef4444)">AD</div></div></nav>
+        <div class="dash-layout">
+          <aside class="sidebar">
+            <div class="sidebar-user"><div class="avatar-init" style="background:linear-gradient(135deg,#dc2626,#ef4444)">AD</div><div><div class="sidebar-username">Admin</div><div class="sidebar-role">Administrateur</div></div></div>
+            <div class="sidebar-section">
+              <div class="sidebar-label">Gestion</div>
+              <a class="sidebar-link active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+              <a class="sidebar-link"><i class="fas fa-users"></i> Utilisateurs</a>
+              <a class="sidebar-link"><i class="fas fa-book"></i> Cours</a>
+              <a class="sidebar-link"><i class="fas fa-tags"></i> Catégories</a>
+              <a class="sidebar-link"><i class="fas fa-chart-line"></i> Statistiques</a>
+            </div>
+            <div class="sidebar-section">
+              <div class="sidebar-label">Système</div>
+              <a class="sidebar-link"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+            </div>
+          </aside>
+          <div class="dash-content">
+            <div class="dash-header">
+              <div><div class="dash-title">Administration</div><div class="dash-subtitle">Vue d'ensemble de la plateforme · 4 juin 2026</div></div>
+            </div>
+            <!-- Admin stats -->
+            <div class="admin-stats">
+              <div class="adm-stat"><div class="adm-stat-icon" style="background:var(--pl);color:var(--p)"><i class="fas fa-users"></i></div><div><div class="adm-stat-num">1 248</div><div class="adm-stat-lbl">Utilisateurs</div></div></div>
+              <div class="adm-stat"><div class="adm-stat-icon" style="background:#d1fae5;color:var(--g)"><i class="fas fa-book"></i></div><div><div class="adm-stat-num">142</div><div class="adm-stat-lbl">Cours publiés</div></div></div>
+              <div class="adm-stat"><div class="adm-stat-icon" style="background:#fef3c7;color:#d97706"><i class="fas fa-euro-sign"></i></div><div><div class="adm-stat-num">8 420 €</div><div class="adm-stat-lbl">Revenus totaux</div></div></div>
+              <div class="adm-stat"><div class="adm-stat-icon" style="background:var(--sl);color:var(--s)"><i class="fas fa-chalkboard-teacher"></i></div><div><div class="adm-stat-num">80</div><div class="adm-stat-lbl">Formateurs</div></div></div>
+            </div>
+            <!-- Recent users table -->
+            <div class="row-sb"><h3>Derniers utilisateurs inscrits</h3><a class="see-all">Gérer tout →</a></div>
+            <div style="border:1px solid var(--bdr);border-radius:var(--rad);overflow:hidden;background:#fff;margin-bottom:16px">
+              <table class="ep-table">
+                <thead><tr><th>Utilisateur</th><th>E-mail</th><th>Rôle</th><th>Inscrit le</th><th>Statut</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar-init" style="width:28px;height:28px;font-size:10px">JS</div>Jean Student</div></td><td style="color:var(--tm)">jean@exemple.com</td><td><span class="badge badge-bl">Étudiant</span></td><td style="color:var(--tm)">04/06/2026</td><td><span class="badge badge-gr">Actif</span></td><td><div style="display:flex;gap:5px"><div class="btn-sm btn-out-sm">Voir</div><div class="btn-sm btn-rd-sm"><i class="fas fa-ban"></i></div></div></td></tr>
+                  <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar-init" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#7c3aed,#4f46e5)">SM</div>Sophie Martin</div></td><td style="color:var(--tm)">sophie@exemple.com</td><td><span class="badge badge-pu">Formateur</span></td><td style="color:var(--tm)">03/06/2026</td><td><span class="badge badge-gr">Actif</span></td><td><div style="display:flex;gap:5px"><div class="btn-sm btn-out-sm">Voir</div><div class="btn-sm btn-rd-sm"><i class="fas fa-ban"></i></div></div></td></tr>
+                  <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar-init" style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#dc2626,#ef4444)">PD</div>Paul Dupont</div></td><td style="color:var(--tm)">paul@exemple.com</td><td><span class="badge badge-bl">Étudiant</span></td><td style="color:var(--tm)">02/06/2026</td><td><span class="badge badge-or">Inactif</span></td><td><div style="display:flex;gap:5px"><div class="btn-sm btn-out-sm">Voir</div><div class="btn-sm btn-rd-sm"><i class="fas fa-ban"></i></div></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Recent courses -->
+            <div class="row-sb"><h3>Derniers cours soumis</h3><a class="see-all">Gérer tout →</a></div>
+            <div style="border:1px solid var(--bdr);border-radius:var(--rad);overflow:hidden;background:#fff">
+              <table class="ep-table">
+                <thead><tr><th>Cours</th><th>Formateur</th><th>Catégorie</th><th>Prix</th><th>Statut</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td style="font-weight:600">Sécurité web — OWASP Top 10</td><td style="color:var(--tm)">Jean Martin</td><td><span class="badge badge-bl">Sécurité</span></td><td style="font-weight:700">45 €</td><td><span class="badge badge-or">Brouillon</span></td><td><div style="display:flex;gap:5px"><div class="btn-sm btn-pr-sm">Publier</div><div class="btn-sm btn-rd-sm">Refuser</div></div></td></tr>
+                  <tr><td style="font-weight:600">Python pour débutants</td><td style="color:var(--tm)">K. Nguyen</td><td><span class="badge badge-bl">Python</span></td><td style="font-weight:700">Gratuit</td><td><span class="badge badge-gr">Publié</span></td><td><div style="display:flex;gap:5px"><div class="btn-sm btn-out-sm">Voir</div><div class="btn-sm btn-rd-sm">Retirer</div></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="device-wrap">
+      <div class="device-label">Mobile</div>
+      <div class="frame-mob">
+        <div class="mob-notch"></div>
+        <nav class="mob-nav"><div class="logo"><span class="logo-icon"><i class="fas fa-graduation-cap"></i></span> Admin</div><span class="badge badge-rd" style="font-size:9px">Admin</span></nav>
+        <div class="ep-sec mob" style="background:var(--bga)">
+          <div class="dash-title" style="font-size:15px">Administration</div>
+          <div class="dash-subtitle" style="font-size:11px">Vue d'ensemble</div>
+        </div>
+        <div class="ep-sec mob">
+          <div class="grid2" style="margin-bottom:14px">
+            <div class="adm-stat" style="padding:10px;border-radius:10px;flex-direction:column;align-items:flex-start;gap:6px"><div class="adm-stat-icon" style="background:var(--pl);color:var(--p);width:32px;height:32px;font-size:13px"><i class="fas fa-users"></i></div><div><div class="adm-stat-num" style="font-size:18px">1 248</div><div class="adm-stat-lbl">Utilisateurs</div></div></div>
+            <div class="adm-stat" style="padding:10px;border-radius:10px;flex-direction:column;align-items:flex-start;gap:6px"><div class="adm-stat-icon" style="background:#d1fae5;color:var(--g);width:32px;height:32px;font-size:13px"><i class="fas fa-book"></i></div><div><div class="adm-stat-num" style="font-size:18px">142</div><div class="adm-stat-lbl">Cours</div></div></div>
+            <div class="adm-stat" style="padding:10px;border-radius:10px;flex-direction:column;align-items:flex-start;gap:6px"><div class="adm-stat-icon" style="background:#fef3c7;color:#d97706;width:32px;height:32px;font-size:13px"><i class="fas fa-euro-sign"></i></div><div><div class="adm-stat-num" style="font-size:18px">8 420€</div><div class="adm-stat-lbl">Revenus</div></div></div>
+            <div class="adm-stat" style="padding:10px;border-radius:10px;flex-direction:column;align-items:flex-start;gap:6px"><div class="adm-stat-icon" style="background:var(--sl);color:var(--s);width:32px;height:32px;font-size:13px"><i class="fas fa-chalkboard-teacher"></i></div><div><div class="adm-stat-num" style="font-size:18px">80</div><div class="adm-stat-lbl">Formateurs</div></div></div>
+          </div>
+          <div class="row-sb" style="margin-bottom:8px"><span style="font-size:12px;font-weight:700;color:var(--t)">Derniers inscrits</span><span class="see-all" style="font-size:11px">Tout voir</span></div>
+          <div style="border:1px solid var(--bdr);border-radius:8px;overflow:hidden">
+            <div style="padding:8px 10px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #f1f5f9"><div class="avatar-init" style="width:26px;height:26px;font-size:9px">JS</div><div style="flex:1"><div style="font-size:11px;font-weight:600;color:var(--t)">Jean Student</div><div style="font-size:10px;color:var(--tm)">jean@exemple.com</div></div><span class="badge badge-gr" style="font-size:9px">Actif</span></div>
+            <div style="padding:8px 10px;display:flex;align-items:center;gap:8px"><div class="avatar-init" style="width:26px;height:26px;font-size:9px;background:linear-gradient(135deg,#7c3aed,#4f46e5)">SM</div><div style="flex:1"><div style="font-size:11px;font-weight:600;color:var(--t)">Sophie Martin</div><div style="font-size:10px;color:var(--tm)">sophie@exemple.com</div></div><span class="badge badge-pu" style="font-size:9px">Formateur</span></div>
+          </div>
+        </div>
+        <!-- Bottom nav -->
+        <div style="border-top:1px solid var(--bdr);padding:10px;display:flex;justify-content:space-around;background:#fff">
+          <div style="text-align:center;color:var(--r)"><i class="fas fa-tachometer-alt" style="font-size:16px;display:block;margin-bottom:2px"></i><span style="font-size:9px;font-weight:700">Dashboard</span></div>
+          <div style="text-align:center;color:var(--tm)"><i class="fas fa-users" style="font-size:16px;display:block;margin-bottom:2px"></i><span style="font-size:9px">Utilisateurs</span></div>
+          <div style="text-align:center;color:var(--tm)"><i class="fas fa-book" style="font-size:16px;display:block;margin-bottom:2px"></i><span style="font-size:9px">Cours</span></div>
+          <div style="text-align:center;color:var(--tm)"><i class="fas fa-tags" style="font-size:16px;display:block;margin-bottom:2px"></i><span style="font-size:9px">Catégories</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+  html,body{margin:0;padding:24px;background:transparent;font-family:Segoe UI,Arial,sans-serif;}
+  h1{font-size:22px;color:#1e293b;margin:0 0 16px;}
+  .mermaid{background:#ffffff;}
+</style>
+<script src="mermaid.min.js"></script>
+</head>
+<body>
+<h1>MLD &mdash; EduPlatform (Plateforme E-Learning)</h1>
+<pre class="mermaid">
+erDiagram
+    ROLE ||--o{ UTILISATEUR : "possede (0,n / 1,1)"
+    UTILISATEUR ||--o{ COURS : "cree (0,n / 1,1)"
+    CATEGORIE ||--o{ COURS : "classe (0,n / 1,1)"
+    CATEGORIE ||--o{ CATEGORIE : "parent-de (0,n / 0,1)"
+    COURS ||--o{ CHAPITRE : "contient (0,n / 1,1)"
+    CHAPITRE ||--o{ LECON : "contient (0,n / 1,1)"
+    LECON ||--o| VIDEO : "possede (0,1 / 1,1)"
+    LECON ||--o{ DOCUMENT : "possede (0,n / 1,1)"
+    LECON ||--o| QUIZ : "est (0,1 / 1,1)"
+    QUIZ ||--o{ QUESTION : "comporte (0,n / 1,1)"
+    QUESTION ||--o{ REPONSE : "propose (0,n / 1,1)"
+    UTILISATEUR ||--o{ INSCRIPTION : "s-inscrit (0,n / 1,1)"
+    COURS ||--o{ INSCRIPTION : "concerne (0,n / 1,1)"
+    INSCRIPTION ||--o{ PROGRESSION_LECON : "suit (0,n / 1,1)"
+    LECON ||--o{ PROGRESSION_LECON : "tracee (0,n / 1,1)"
+    UTILISATEUR ||--o{ RESULTAT_QUIZ : "passe (0,n / 1,1)"
+    QUIZ ||--o{ RESULTAT_QUIZ : "evalue (0,n / 1,1)"
+    UTILISATEUR ||--o{ CERTIFICAT : "obtient (0,n / 1,1)"
+    COURS ||--o{ CERTIFICAT : "delivre (0,n / 1,1)"
+    UTILISATEUR ||--o{ PAIEMENT : "paie (0,n / 1,1)"
+    COURS ||--o{ PAIEMENT : "achete (0,n / 1,1)"
+    UTILISATEUR ||--o{ NOTE : "note (0,n / 1,1)"
+    COURS ||--o{ NOTE : "evalue (0,n / 1,1)"
+    UTILISATEUR ||--o{ NOTIFICATION : "recoit (0,n / 1,1)"
+    UTILISATEUR ||--o{ MESSAGE : "envoie (0,n / 1,1)"
+    UTILISATEUR ||--o{ MESSAGE : "recoit (0,n / 1,1)"
+
+    ROLE {
+        int id PK
+        varchar name
+        text description
+    }
+    UTILISATEUR {
+        int id PK
+        int role_id FK
+        varchar first_name
+        varchar last_name
+        varchar email UK
+        varchar password
+        tinyint is_active
+        tinyint is_verified
+    }
+    CATEGORIE {
+        int id PK
+        int parent_id FK
+        varchar name
+        varchar slug UK
+        varchar color
+        tinyint is_active
+    }
+    COURS {
+        int id PK
+        int teacher_id FK
+        int category_id FK
+        varchar title
+        varchar slug UK
+        decimal price
+        enum level
+        enum status
+        decimal rating_avg
+    }
+    CHAPITRE {
+        int id PK
+        int course_id FK
+        varchar title
+        int sort_order
+        tinyint is_free
+    }
+    LECON {
+        int id PK
+        int chapter_id FK
+        varchar title
+        text content
+        enum type
+        int duration_minutes
+    }
+    VIDEO {
+        int id PK
+        int lesson_id FK
+        varchar file_path
+        varchar url
+        int duration_seconds
+    }
+    DOCUMENT {
+        int id PK
+        int lesson_id FK
+        varchar title
+        varchar file_path
+        varchar file_type
+    }
+    QUIZ {
+        int id PK
+        int lesson_id FK
+        varchar title
+        int passing_score
+        int attempts_allowed
+    }
+    QUESTION {
+        int id PK
+        int quiz_id FK
+        text question_text
+        enum question_type
+        int points
+    }
+    REPONSE {
+        int id PK
+        int question_id FK
+        text answer_text
+        tinyint is_correct
+    }
+    INSCRIPTION {
+        int id PK
+        int student_id FK
+        int course_id FK
+        decimal progress_percent
+        int last_lesson_id FK
+        timestamp enrolled_at
+    }
+    PROGRESSION_LECON {
+        int id PK
+        int enrollment_id FK
+        int lesson_id FK
+        tinyint is_completed
+        int watch_time_seconds
+    }
+    RESULTAT_QUIZ {
+        int id PK
+        int student_id FK
+        int quiz_id FK
+        decimal score
+        tinyint passed
+        json answers_data
+    }
+    CERTIFICAT {
+        int id PK
+        int student_id FK
+        int course_id FK
+        varchar certificate_number UK
+        timestamp issued_at
+    }
+    PAIEMENT {
+        int id PK
+        int student_id FK
+        int course_id FK
+        decimal amount
+        enum status
+        varchar transaction_id
+    }
+    NOTE {
+        int id PK
+        int student_id FK
+        int course_id FK
+        tinyint rating
+        text review
+    }
+    NOTIFICATION {
+        int id PK
+        int user_id FK
+        varchar title
+        text message
+        tinyint is_read
+    }
+    MESSAGE {
+        int id PK
+        int sender_id FK
+        int receiver_id FK
+        varchar subject
+        text body
+        int parent_id FK
+    }
+</pre>
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: 'default', er: { useMaxWidth: false } });
+</script>
+</body>
+</html>
+

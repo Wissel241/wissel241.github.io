@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+  html,body{margin:0;padding:24px;background:transparent;font-family:Segoe UI,Arial,sans-serif;}
+  h1{font-size:24px;color:#1e293b;margin:0 0 6px;}
+  .legend{font-size:14px;color:#475569;margin:0 0 18px;}
+  .legend b{color:#1e293b;}
+  .mermaid{background:#ffffff;}
+</style>
+<script src="mermaid.min.js"></script>
+</head>
+<body>
+<h1>MCD &mdash; EduPlatform (Plateforme E-Learning)</h1>
+<p class="legend">
+  <b>Rectangles</b> = entit&eacute;s &nbsp;|&nbsp; <b>Losanges</b> = associations &nbsp;|&nbsp;
+  <b>#</b> = identifiant &nbsp;|&nbsp; <b>(min,max)</b> = cardinalit&eacute;s Merise &nbsp;|&nbsp;
+  &laquo; + ... &raquo; = propri&eacute;t&eacute;s port&eacute;es par l'association
+</p>
+<pre class="mermaid">
+flowchart TB
+    %% ===== ENTITES =====
+    ROLE["<b>ROLE</b><br/>#id<br/>nom<br/>description"]
+    UTIL["<b>UTILISATEUR</b><br/>#id<br/>prenom<br/>nom<br/>email<br/>mot_de_passe<br/>est_actif"]
+    CAT["<b>CATEGORIE</b><br/>#id<br/>nom<br/>slug<br/>couleur"]
+    COURS["<b>COURS</b><br/>#id<br/>titre<br/>prix<br/>niveau<br/>statut<br/>note_moyenne"]
+    CHAP["<b>CHAPITRE</b><br/>#id<br/>titre<br/>ordre"]
+    LECON["<b>LECON</b><br/>#id<br/>titre<br/>type<br/>duree_minutes"]
+    VID["<b>VIDEO</b><br/>#id<br/>url<br/>duree_secondes"]
+    DOC["<b>DOCUMENT</b><br/>#id<br/>titre<br/>chemin_fichier"]
+    QUIZ["<b>QUIZ</b><br/>#id<br/>titre<br/>score_requis"]
+    QST["<b>QUESTION</b><br/>#id<br/>enonce<br/>type<br/>points"]
+    REP["<b>REPONSE</b><br/>#id<br/>texte<br/>est_correcte"]
+    NOTIF["<b>NOTIFICATION</b><br/>#id<br/>titre<br/>message<br/>est_lue"]
+    MSG["<b>MESSAGE</b><br/>#id<br/>sujet<br/>corps<br/>est_lu"]
+
+    %% ===== ASSOCIATIONS (losanges) =====
+    A_POS{"POSSEDER"}
+    A_CRE{"CREER"}
+    A_CLA{"CLASSER"}
+    A_SUB{"SOUS-CATEGORIE"}
+    A_CO1{"CONTENIR"}
+    A_CO2{"CONTENIR"}
+    A_AVV{"AVOIR"}
+    A_AVD{"AVOIR"}
+    A_EST{"ETRE"}
+    A_COM{"COMPORTER"}
+    A_PRO{"PROPOSER"}
+    A_INS{"S'INSCRIRE<br/>+ date_inscription<br/>+ progression"}
+    A_SUI{"SUIVRE<br/>+ est_terminee<br/>+ temps_visionne"}
+    A_PAS{"PASSER<br/>+ score<br/>+ reussi"}
+    A_OBT{"OBTENIR<br/>+ num_certificat<br/>+ date_emission"}
+    A_PAY{"PAYER<br/>+ montant<br/>+ statut"}
+    A_NOT{"NOTER<br/>+ note<br/>+ avis"}
+    A_RNO{"RECEVOIR"}
+    A_ENV{"ENVOYER"}
+    A_RME{"RECEVOIR"}
+
+    %% ===== LIENS + CARDINALITES =====
+    ROLE ---|0,n| A_POS
+    A_POS ---|1,1| UTIL
+    UTIL ---|0,n| A_CRE
+    A_CRE ---|1,1| COURS
+    CAT ---|0,n| A_CLA
+    A_CLA ---|1,1| COURS
+    CAT ---|0,n| A_SUB
+    A_SUB ---|0,1| CAT
+    COURS ---|1,n| A_CO1
+    A_CO1 ---|1,1| CHAP
+    CHAP ---|1,n| A_CO2
+    A_CO2 ---|1,1| LECON
+    LECON ---|0,1| A_AVV
+    A_AVV ---|1,1| VID
+    LECON ---|0,n| A_AVD
+    A_AVD ---|1,1| DOC
+    LECON ---|0,1| A_EST
+    A_EST ---|1,1| QUIZ
+    QUIZ ---|1,n| A_COM
+    A_COM ---|1,1| QST
+    QST ---|1,n| A_PRO
+    A_PRO ---|1,1| REP
+    UTIL ---|0,n| A_INS
+    A_INS ---|0,n| COURS
+    UTIL ---|0,n| A_SUI
+    A_SUI ---|0,n| LECON
+    UTIL ---|0,n| A_PAS
+    A_PAS ---|0,n| QUIZ
+    UTIL ---|0,n| A_OBT
+    A_OBT ---|0,n| COURS
+    UTIL ---|0,n| A_PAY
+    A_PAY ---|0,n| COURS
+    UTIL ---|0,n| A_NOT
+    A_NOT ---|0,n| COURS
+    UTIL ---|0,n| A_RNO
+    A_RNO ---|1,1| NOTIF
+    UTIL ---|0,n| A_ENV
+    A_ENV ---|1,1| MSG
+    UTIL ---|0,n| A_RME
+    A_RME ---|1,1| MSG
+
+    %% ===== STYLES =====
+    classDef entite fill:#DBEAFE,stroke:#2563EB,stroke-width:2px,color:#1e3a8a;
+    classDef assoc fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#7c2d12;
+    class ROLE,UTIL,CAT,COURS,CHAP,LECON,VID,DOC,QUIZ,QST,REP,NOTIF,MSG entite;
+    class A_POS,A_CRE,A_CLA,A_SUB,A_CO1,A_CO2,A_AVV,A_AVD,A_EST,A_COM,A_PRO,A_INS,A_SUI,A_PAS,A_OBT,A_PAY,A_NOT,A_RNO,A_ENV,A_RME assoc;
+</pre>
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { useMaxWidth: false } });
+</script>
+</body>
+</html>
