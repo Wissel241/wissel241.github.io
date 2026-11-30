@@ -32,7 +32,7 @@ class Database
     // En production (Railway), la config vient des variables d'environnement
     // (MYSQLHOST, MYSQLPORT, MYSQLDATABASE, MYSQLUSER, MYSQLPASSWORD).
     // En local, on retombe sur config/database.php.
-    private static function loadConfig(): array
+    public static function loadConfig(): array
     {
         // Renvoie la valeur de la première variable d'environnement définie parmi $names (sinon null).
         // On regarde getenv(), $_ENV et $_SERVER (selon la config PHP/Apache, une seule source peut être remplie).

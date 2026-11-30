@@ -25,4 +25,4 @@ RUN mkdir -p public/assets/uploads/thumbnails public/assets/uploads/documents \
  && chown -R www-data:www-data public/assets/uploads
 
 # Railway impose le port d'écoute via la variable PORT
-CMD ["sh", "-c", "sed -i \"s/Listen 80$/Listen ${PORT:-80}/\" /etc/apache2/ports.conf && sed -i \"s/:80>/:${PORT:-80}>/\" /etc/apache2/sites-available/000-default.conf && chown -R www-data:www-data public/assets/uploads && exec apache2-foreground"]
+CMD ["sh", "-c", "sed -i \"s/Listen 80$/Listen ${PORT:-80}/\" /etc/apache2/ports.conf && sed -i \"s/:80>/:${PORT:-80}>/\" /etc/apache2/sites-available/000-default.conf && chown -R www-data:www-data public/assets/uploads && php database/init.php; exec apache2-foreground"]

@@ -3,7 +3,9 @@
 .vscode
 .idea
 docs
-database
+database/*
+!database/elearning-deploy.sql
+!database/init.php
 config/database.php
 config/stripe.php
 public/assets/uploads/*
