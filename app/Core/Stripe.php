@@ -14,7 +14,15 @@ class Stripe
     private static function config(): array
     {
         if (self::$config === null) {
-            self::$config = require BASE_PATH . '/config/stripe.php';
+            // En production (Railway) : variables d'environnement STRIPE_* ; en local : config/stripe.php.
+            $file = BASE_PATH . '/config/stripe.php';
+            $config = file_exists($file) ? require $file : [];
+            if (getenv('STRIPE_SECRET_KEY'))      $config['secret_key']      = getenv('STRIPE_SECRET_KEY');
+            if (getenv('STRIPE_PUBLISHABLE_KEY')) $config['publishable_key'] = getenv('STRIPE_PUBLISHABLE_KEY');
+            if (getenv('STRIPE_WEBHOOK_SECRET'))  $config['webhook_secret']  = getenv('STRIPE_WEBHOOK_SECRET');
+            if (getenv('STRIPE_CURRENCY'))        $config['currency']        = getenv('STRIPE_CURRENCY');
+            $config['currency'] ??= 'eur';
+            self::$config = $config;
         }
         return self::$config;
     }

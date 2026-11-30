@@ -1,0 +1,13 @@
+.git
+.gitignore
+.vscode
+.idea
+docs
+database
+config/database.php
+config/stripe.php
+public/assets/uploads/*
+*.md
+*.log
+Dockerfile
+.dockerignore

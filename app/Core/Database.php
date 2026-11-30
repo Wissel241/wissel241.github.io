@@ -18,14 +18,46 @@ class Database
     // Constructeur "private" : on ne peut pas faire "new Database()" depuis l'extérieur (on passe par getInstance()).
     private function __construct()
     {
-        $config = require BASE_PATH . '/config/database.php';                       // Charge le tableau de config (host, dbname...).
-        $dsn = "mysql:host={$config['host']};dbname={$config['dbname']};charset={$config['charset']}"; // Chaîne de connexion.
+        $config = self::loadConfig();                                                // Charge le tableau de config (host, dbname...).
+        $port = $config['port'] ?? 3306;
+        $dsn = "mysql:host={$config['host']};port={$port};dbname={$config['dbname']};charset={$config['charset']}"; // Chaîne de connexion.
         try {
             // Crée la connexion PDO avec l'identifiant, le mot de passe et les options.
             $this->pdo = new PDO($dsn, $config['username'], $config['password'], $config['options']);
         } catch (PDOException $e) {                                                  // En cas d'échec de connexion...
             die(json_encode(['error' => 'Database connection failed: ' . $e->getMessage()])); // ...on arrête avec un message.
         }
+    }
+
+    // En production (Railway), la config vient des variables d'environnement
+    // (MYSQLHOST, MYSQLPORT, MYSQLDATABASE, MYSQLUSER, MYSQLPASSWORD).
+    // En local, on retombe sur config/database.php.
+    private static function loadConfig(): array
+    {
+        // Renvoie la valeur de la première variable d'environnement définie parmi $names (sinon null).
+        $env = function (string ...$names): ?string {
+            foreach ($names as $n) {
+                if (getenv($n) !== false && getenv($n) !== '') return getenv($n);
+            }
+            return null;
+        };
+        $host = $env('DB_HOST', 'MYSQLHOST');
+        if ($host !== null) {
+            return [
+                'host'     => $host,
+                'port'     => $env('DB_PORT', 'MYSQLPORT') ?? 3306,
+                'dbname'   => $env('DB_NAME', 'MYSQLDATABASE') ?? 'railway',
+                'username' => $env('DB_USER', 'MYSQLUSER') ?? 'root',
+                'password' => $env('DB_PASSWORD', 'MYSQLPASSWORD') ?? '',
+                'charset'  => 'utf8mb4',
+                'options'  => [
+                    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                    PDO::ATTR_EMULATE_PREPARES   => false,
+                ],
+            ];
+        }
+        return require BASE_PATH . '/config/database.php';
     }
 
     // Renvoie l'instance unique : la crée au premier appel, la réutilise ensuite.

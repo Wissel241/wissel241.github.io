@@ -1,0 +1,14 @@
+# ============================================================
+#  .htaccess RACINE — pour hébergement partagé (InfinityFree…)
+#  Redirige tout le trafic vers le dossier public/ (la vraie
+#  racine de l'application) SANS l'afficher dans l'URL.
+#  → indispensable pour que /courses, /assets/... fonctionnent.
+#  (Ce fichier est ignoré en local car le DocumentRoot pointe
+#   déjà sur public/ via le VirtualHost XAMPP.)
+# ============================================================
+
+RewriteEngine On
+
+# Si la requête ne vise pas déjà /public/, on la redirige (en interne) vers public/
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]

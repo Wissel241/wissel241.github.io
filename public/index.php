@@ -20,6 +20,12 @@ spl_autoload_register(function (string $class): void {
     if (file_exists($file)) require_once $file;
 });
 
+// Derrière un proxy HTTPS (Railway…), PHP reçoit du HTTP : on se fie à l'en-tête du proxy
+// pour que les cookies "secure" et les URLs de retour Stripe soient bien en https.
+if (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') {
+    $_SERVER['HTTPS'] = 'on';
+}
+
 // Démarre la session PHP (pour mémoriser l'utilisateur connecté, les messages flash, le token CSRF...).
 \App\Core\Session::start();
 
