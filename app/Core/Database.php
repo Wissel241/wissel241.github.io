@@ -35,12 +35,26 @@ class Database
     private static function loadConfig(): array
     {
         // Renvoie la valeur de la première variable d'environnement définie parmi $names (sinon null).
+        // On regarde getenv(), $_ENV et $_SERVER (selon la config PHP/Apache, une seule source peut être remplie).
         $env = function (string ...$names): ?string {
             foreach ($names as $n) {
-                if (getenv($n) !== false && getenv($n) !== '') return getenv($n);
+                $v = getenv($n);
+                if ($v === false || $v === '') $v = $_ENV[$n] ?? $_SERVER[$n] ?? '';
+                if ($v !== '') return $v;
             }
             return null;
         };
+
+        // Variante "une seule variable" : MYSQL_URL=mysql://user:pass@host:port/dbname
+        $url = $env('MYSQL_URL', 'DATABASE_URL');
+        if ($url !== null && ($p = parse_url($url)) && !empty($p['host'])) {
+            putenv('DB_HOST=' . $p['host']);
+            putenv('DB_PORT=' . ($p['port'] ?? 3306));
+            putenv('DB_NAME=' . ltrim($p['path'] ?? '/railway', '/'));
+            putenv('DB_USER=' . urldecode($p['user'] ?? 'root'));
+            putenv('DB_PASSWORD=' . urldecode($p['pass'] ?? ''));
+        }
+
         $host = $env('DB_HOST', 'MYSQLHOST');
         if ($host !== null) {
             return [
@@ -57,7 +71,14 @@ class Database
                 ],
             ];
         }
-        return require BASE_PATH . '/config/database.php';
+        $file = BASE_PATH . '/config/database.php';
+        if (file_exists($file)) return require $file;
+
+        // Ni variables d'environnement ni fichier : message clair (sans révéler de valeurs).
+        http_response_code(500);
+        $seen = array_filter(array_keys(getenv() + $_ENV + $_SERVER), fn($k) => preg_match('/^(MYSQL|DB_|DATABASE)/', $k));
+        die('Configuration base de donnees manquante : definissez MYSQL_URL (ou MYSQLHOST, MYSQLPORT, ...) '
+          . 'dans les variables du service. Variables vues : ' . ($seen ? implode(', ', $seen) : 'aucune'));
     }
 
     // Renvoie l'instance unique : la crée au premier appel, la réutilise ensuite.
